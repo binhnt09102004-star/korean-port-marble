@@ -561,6 +561,16 @@
       --cliff-bottom: #064e3b;
     }
     .cell.owned-lv2 {
+      --cliff-top: #38bdf8;
+      --cliff-mid: #0284c7;
+      --cliff-bottom: #0369a1;
+    }
+    .cell.owned-lv3 {
+      --cliff-top: #c084fc;
+      --cliff-mid: #7c3aed;
+      --cliff-bottom: #4c1d95;
+    }
+    .cell.owned-lv4 {
       --cliff-top: #fde047;
       --cliff-mid: #d97706;
       --cliff-bottom: #78350f;
@@ -597,12 +607,22 @@
     .cell.owned-lv1 .cell-pedestal {
       background: linear-gradient(180deg, #d1fae5 0%, #6ee7b7 100%);
       border-color: #047857;
-      box-shadow: 0 8px 0 #064e3b, 0 0 22px rgba(16, 185, 129, 0.55);
+      box-shadow: 0 8px 0 #064e3b, 0 0 20px rgba(16, 185, 129, 0.5);
     }
     .cell.owned-lv2 .cell-pedestal {
+      background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+      border-color: #0369a1;
+      box-shadow: 0 8px 0 #0c4a6e, 0 0 24px rgba(14, 165, 233, 0.65);
+    }
+    .cell.owned-lv3 .cell-pedestal {
+      background: linear-gradient(180deg, #f3e8ff 0%, #d8b4fe 100%);
+      border-color: #6d28d9;
+      box-shadow: 0 8px 0 #4c1d95, 0 0 28px rgba(139, 92, 246, 0.75);
+    }
+    .cell.owned-lv4 .cell-pedestal {
       background: linear-gradient(180deg, #fef9c3 0%, #facc15 100%);
       border-color: #b45309;
-      box-shadow: 0 8px 0 #78350f, 0 0 28px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 8px 0 #78350f, 0 0 34px rgba(250, 204, 21, 0.92);
     }
     .cell.active-cell .cell-pedestal {
       border-color: #f97316 !important;
@@ -630,12 +650,19 @@
       transform: translateY(-12px) scale(1.03);
       filter: drop-shadow(0 16px 14px rgba(249, 115, 22, 0.48));
     }
-    /* 보유/업그레이드된 항구는 기본적으로 더 높이 솟아 있음 */
+    /* 보유/업그레이드 단계(Lv.1~Lv.4)에 따라 3D 블록이 계단식으로 더 높이 솟아오름 */
     .cell.owned-lv1 .chibi-3d-block {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
     }
     .cell.owned-lv2 .chibi-3d-block {
-      transform: translateY(-12px);
+      transform: translateY(-10px);
+    }
+    .cell.owned-lv3 .chibi-3d-block {
+      transform: translateY(-14px);
+    }
+    .cell.owned-lv4 .chibi-3d-block {
+      transform: translateY(-18px);
+      filter: drop-shadow(0 16px 16px rgba(217, 119, 6, 0.52));
     }
     .board-wrapper.cam-flat .chibi-3d-block {
       transform: translateY(0px);
@@ -707,12 +734,18 @@
       box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.35);
     }
 
-    /* 인수(x1) 및 랜드마크(x2) 시 3D 블록 두께 자체가 더 두껍게 솟아오름! */
+    /* Lv.1 ~ Lv.4 단계별 3D 절벽 두께 자체가 계단식으로 두껍게 솟아오름! */
     .cell.owned-lv1 .chibi-block-cliff {
-      height: 18px;
+      height: 16px;
     }
     .cell.owned-lv2 .chibi-block-cliff {
-      height: 22px;
+      height: 20px;
+    }
+    .cell.owned-lv3 .chibi-block-cliff {
+      height: 24px;
+    }
+    .cell.owned-lv4 .chibi-block-cliff {
+      height: 29px;
     }
     .board-wrapper.cam-flat .chibi-block-cliff {
       height: 6px;
@@ -751,9 +784,11 @@
       align-items: center;
       gap: 3px;
     }
-    .owner-badge.lv1 { background: #34d399; color: #064e3b; }
-    .owner-badge.lv2 { background: #facc15; color: #713f12; }
-    .owner-badge img { width: 12px; height: 12px; object-fit: contain; }
+    .owner-badge.lv1 { background: #10b981; color: #ffffff; }
+    .owner-badge.lv2 { background: #0284c7; color: #ffffff; }
+    .owner-badge.lv3 { background: #7c3aed; color: #ffffff; }
+    .owner-badge.lv4 { background: linear-gradient(90deg, #fde047, #f59e0b); color: #713f12; border-color: #78350f; }
+    .owner-badge img { width: 14px; height: 14px; object-fit: contain; }
 
     /* 받침대 하단 텍스트 영역 */
     .cell-body {
@@ -818,10 +853,14 @@
     .cell.special-key .cell-info     { background: #fef9c3; border-color: #f59e0b; color: #78350f; }
     .cell.special-customs .cell-info { background: #ffe4e6; border-color: #fb7185; color: #881337; }
     .cell.owned-lv1 .cell-info       { background: #ecfdf5; border-color: #10b981; color: #065f46; }
-    .cell.owned-lv2 .cell-info       { background: #fffbeb; border-color: #d97706; color: #92400e; }
+    .cell.owned-lv2 .cell-info       { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    .cell.owned-lv3 .cell-info       { background: #f3e8ff; border-color: #8b5cf6; color: #4c1d95; }
+    .cell.owned-lv4 .cell-info       { background: #fffbeb; border-color: #d97706; color: #92400e; }
     .cell-info .income               { color: #0284c7; }
     .cell.owned-lv1 .cell-info .income { color: #047857; }
-    .cell.owned-lv2 .cell-info .income { color: #b45309; }
+    .cell.owned-lv2 .cell-info .income { color: #0369a1; }
+    .cell.owned-lv3 .cell-info .income { color: #6d28d9; }
+    .cell.owned-lv4 .cell-info .income { color: #b45309; }
 
     /* ================= 3D 치비 캐릭터 말 토큰 (모두의마블 / 빌리언 마블 스타일 전신 캐릭터 + 노란 화살표) ================= */
     .ship-token {
@@ -924,12 +963,13 @@
     .ship-token.slot-3 { right: 26px; top: -64px; z-index: 60; transform: scale(0.85); }
 
     /* =========================================================================
-       [신규] 타일 위 3D 치비 항구 빌딩(x1) & 황금 랜드마크(x2) 입체 건설 시스템!
+       타일 위 3D 항구 건물 모델 (Lv.1 오두막 → Lv.2 빌라 → Lv.3 리조트 타워 → Lv.4 황금 랜드마크 MAX)
+       레벨이 올라갈수록 3D 건물 높이가 계단식으로 뚜렷하게 높아지며 솟아오름!
        ========================================================================= */
     .tile-3d-building-slot {
       position: absolute;
-      left: 6px;
-      bottom: 18px;
+      left: 4px;
+      bottom: 22px;
       z-index: 48;
       pointer-events: none;
       display: flex;
@@ -951,15 +991,15 @@
 
     .building-flag-pill {
       font-family: var(--font-chibi-title);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: #ffffff;
       padding: 2px 7px;
       border-radius: 999px;
       border: 2px solid #ffffff;
-      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.65);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.7);
       white-space: nowrap;
-      margin-bottom: -4px;
-      z-index: 5;
+      margin-bottom: -3px;
+      z-index: 6;
       display: inline-flex;
       align-items: center;
       gap: 3px;
@@ -970,50 +1010,79 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      z-index: 3;
+      z-index: 4;
+    }
+
+    .building-sprite-img {
+      width: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+      transition: height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
     }
 
     .building-sprite-lv1 {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
+      height: 58px;
       filter: drop-shadow(0 6px 5px rgba(15, 23, 42, 0.55));
     }
-
-    .building-sprite-lv2-sub {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-      margin-right: -12px;
-      margin-bottom: 2px;
-      filter: drop-shadow(0 4px 4px rgba(15, 23, 42, 0.45));
-    }
-
-    .building-sprite-lv2-main {
-      width: 66px;
-      height: 66px;
-      object-fit: contain;
+    .building-sprite-lv2 {
+      height: 78px;
       filter:
-        drop-shadow(0 0 10px rgba(250, 204, 21, 0.9))
-        drop-shadow(0 7px 6px rgba(15, 23, 42, 0.6));
+        drop-shadow(0 0 8px rgba(56, 189, 248, 0.72))
+        drop-shadow(0 7px 6px rgba(15, 23, 42, 0.58));
+    }
+    .building-sprite-lv3 {
+      height: 100px;
+      filter:
+        drop-shadow(0 0 11px rgba(168, 85, 247, 0.8))
+        drop-shadow(0 8px 8px rgba(15, 23, 42, 0.62));
+    }
+    .building-sprite-lv4 {
+      height: 124px;
+      filter:
+        drop-shadow(0 0 14px rgba(250, 204, 21, 0.96))
+        drop-shadow(0 10px 9px rgba(15, 23, 42, 0.68));
+      animation: lv4LandmarkAura 1.8s ease-in-out infinite;
     }
 
-    /* 건물 바닥 플레이어 컬러 3D 오라 패드 */
+    @keyframes lv4LandmarkAura {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 12px rgba(250, 204, 21, 0.92))
+          drop-shadow(0 10px 9px rgba(15, 23, 42, 0.68));
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 22px rgba(253, 224, 71, 1))
+          drop-shadow(0 10px 10px rgba(15, 23, 42, 0.72));
+      }
+    }
+
+    /* 건물 바닥 플레이어 컬러 3D 오라 패드 (레벨별 점진 확대) */
     .building-base-pad {
       width: 54px;
-      height: 15px;
+      height: 14px;
       border-radius: 50%;
       border: 2px solid #ffffff;
-      margin-top: -8px;
+      margin-top: -7px;
       z-index: 1;
       box-shadow: 0 3px 0 rgba(15, 23, 42, 0.6), 0 0 12px currentColor;
     }
-
     .tile-building-model.lv2 .building-base-pad {
-      width: 72px;
-      height: 19px;
+      width: 60px;
+      height: 16px;
+      box-shadow: 0 3px 0 #0369a1, 0 0 15px rgba(56, 189, 248, 0.85);
+    }
+    .tile-building-model.lv3 .building-base-pad {
+      width: 68px;
+      height: 18px;
+      box-shadow: 0 4px 0 #4c1d95, 0 0 18px rgba(168, 85, 247, 0.9);
+    }
+    .tile-building-model.lv4 .building-base-pad {
+      width: 78px;
+      height: 20px;
       background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, #b45309 100%) !important;
-      box-shadow: 0 4px 0 #78350f, 0 0 20px #facc15;
+      box-shadow: 0 4px 0 #78350f, 0 0 24px #facc15;
     }
 
     @keyframes buildingIdleBob {
@@ -2262,13 +2331,30 @@
       object-position: center;
       display: block;
     }
+    .celeb-chibi-wrap img.celeb-bldg-preview {
+      position: absolute;
+      left: 29%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      height: 132px;
+      width: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      z-index: 5;
+      filter:
+        drop-shadow(2px 0 0 #ffffff)
+        drop-shadow(-2px 0 0 #ffffff)
+        drop-shadow(0 -2px 0 #ffffff)
+        drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+      animation: buildingConstructPop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
     .celeb-chibi-wrap img.celeb-chibi-mascot {
       position: absolute;
-      left: 50%;
+      left: 69%;
       bottom: 2px;
       transform: translateX(-50%);
-      width: 122px;
-      height: 146px;
+      width: 112px;
+      height: 136px;
       object-fit: contain;
       object-position: center bottom;
       z-index: 4;
@@ -2434,6 +2520,16 @@
       .ship-token { width: 48px; height: 72px; top: -28px; right: 1px; }
       .ship-token img.pawn-char-sprite { width: 44px; height: 56px; }
       .pawn-pedestal-ring { width: 36px; height: 12px; }
+      .tile-3d-building-slot { left: 2px; bottom: 14px; }
+      .building-flag-pill { font-size: 0.48rem; padding: 1px 4px; border-width: 1.5px; }
+      .building-sprite-lv1 { height: 36px; }
+      .building-sprite-lv2 { height: 48px; }
+      .building-sprite-lv3 { height: 62px; }
+      .building-sprite-lv4 { height: 80px; }
+      .building-base-pad { width: 34px; height: 9px; margin-top: -5px; }
+      .tile-building-model.lv2 .building-base-pad { width: 40px; height: 10px; }
+      .tile-building-model.lv3 .building-base-pad { width: 46px; height: 11px; }
+      .tile-building-model.lv4 .building-base-pad { width: 52px; height: 12px; }
       .center-dashboard { padding: 6px; border-radius: 16px; }
       .my-turn-floating-box {
         width: 100%;
@@ -2701,7 +2797,7 @@
               </button>
               <button type="button" class="sell-asset-btn" id="sell-asset-btn" onclick="sellAssetAction()" title="보유 중인 항구를 매각하여 현금을 확보합니다 (Sell Asset)">
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <img src="assets/chibi-icons/house-lv1.svg" style="width:20px;height:20px;" alt="" />
+                  <img src="assets/chibi/bldg-lv1.png" style="width:22px;height:22px;object-fit:contain;" alt="" />
                   <div style="text-align:left;line-height:1.1;">
                     <div id="ui-sell-btn-main" style="font-size:0.78rem;color:#ffffff;">항구 매각</div>
                     <div id="ui-sell-btn-sub" style="font-size:0.6rem;color:#fde047;">Sell Asset</div>
@@ -2908,6 +3004,7 @@
     <div class="celebration-card-3d">
       <div class="celeb-chibi-wrap">
         <img id="celeb-chibi-img" src="assets/chibi/cell-1.jpg" alt="인수한 치비 항구" />
+        <img id="celeb-bldg-preview" class="celeb-bldg-preview" src="assets/chibi/bldg-lv1.png" alt="3D 항구 건물" />
         <img id="celeb-chibi-mascot" class="celeb-chibi-mascot" src="assets/chibi/chibi-cheer.png" alt="치비 축하 캐릭터" />
       </div>
       <div class="celebration-badge" id="celeb-badge">
@@ -4296,7 +4393,9 @@
         }
       } else if (data.type === 'REMOTE_BUILD') {
         if (typeof data.takeoverPrevOwner === 'number' && BOARD_CELLS[data.cellId]) {
-          addPlayerCash(data.takeoverPrevOwner, BOARD_CELLS[data.cellId].price);
+          const prevLv = state.ownedPorts[data.cellId] || 1;
+          const refundAmt = data.refundAmt ?? getPortAssetValue(BOARD_CELLS[data.cellId], prevLv);
+          addPlayerCash(data.takeoverPrevOwner, refundAmt);
         }
         applyPortBuildOrUpgrade(data.cellId, data.level, data.ownerIdx, data.cost, true);
       } else if (data.type === 'REMOTE_SELL_PORT') {
@@ -4440,6 +4539,70 @@
       return manWon.toLocaleString('ko-KR') + '만 (' + manWon + 'Tr)';
     }
 
+    /* 4단계 계단식 3D 건물 등급표 (Lv.1 → Lv.2 → Lv.3 → Lv.4 MAX) */
+    const BUILDING_TIERS = {
+      1: {
+        lv: 1,
+        img: 'assets/chibi/bldg-lv1.png',
+        koName: '1단계 항구 오두막',
+        viName: 'Nhà Cảng Cấp 1',
+        stars: '★',
+        pillBg: '',
+        upgradeCostMult: 0.5,
+        assetMult: 1.0
+      },
+      2: {
+        lv: 2,
+        img: 'assets/chibi/bldg-lv2.png',
+        koName: '2단계 해안 부티크',
+        viName: 'Tòa Cảng Cấp 2',
+        stars: '★★',
+        pillBg: 'linear-gradient(90deg,#0ea5e9,#0369a1)',
+        upgradeCostMult: 0.75,
+        assetMult: 1.5
+      },
+      3: {
+        lv: 3,
+        img: 'assets/chibi/bldg-lv3.png',
+        koName: '3단계 오션 리조트 타워',
+        viName: 'Tháp Resort Cấp 3',
+        stars: '★★★',
+        pillBg: 'linear-gradient(90deg,#a855f7,#6d28d9)',
+        upgradeCostMult: 1.0,
+        assetMult: 2.25
+      },
+      4: {
+        lv: 4,
+        img: 'assets/chibi/bldg-lv4.png',
+        koName: '4단계 황금 랜드마크 MAX',
+        viName: 'Siêu Tháp Hoàng Kim MAX',
+        stars: '👑 MAX',
+        pillBg: 'linear-gradient(90deg,#f59e0b,#b45309)',
+        upgradeCostMult: 0,
+        assetMult: 3.25
+      }
+    };
+
+    function getBuildingTier(level) {
+      return BUILDING_TIERS[Math.max(1, Math.min(4, level || 1))];
+    }
+
+    function getPortAssetValue(cell, level) {
+      if (!cell || !cell.price || !level) return 0;
+      const tier = getBuildingTier(level);
+      return Math.round(cell.price * tier.assetMult);
+    }
+
+    function getUpgradeCost(cell, curLv) {
+      if (!cell || !cell.price || curLv >= 4) return 0;
+      const curTier = BUILDING_TIERS[curLv] || BUILDING_TIERS[1];
+      return Math.round(cell.price * curTier.upgradeCostMult);
+    }
+
+    function getTakeoverCost(cell, curLv) {
+      return Math.round(getPortAssetValue(cell, curLv) * 1.5);
+    }
+
     function calculatePlayerPortValue(playerIdx = 0) {
       let total = 0;
       for (const cellId in state.ownedPorts) {
@@ -4447,9 +4610,7 @@
         if (state.gameMode === 'solo1p' || owner === playerIdx) {
           const level = state.ownedPorts[cellId];
           const cell = BOARD_CELLS[Number(cellId)];
-          if (cell && cell.price) {
-            total += level === 1 ? cell.price : Math.floor(cell.price * 1.5);
-          }
+          total += getPortAssetValue(cell, level);
         }
       }
       return total;
@@ -4583,9 +4744,11 @@
       cellEl.classList.add('constructing-shake');
       setTimeout(() => cellEl.classList.remove('constructing-shake'), 650);
 
+      const tier = getBuildingTier(level);
+
       // 2) 하늘로 솟구치는 3D 건설 빛기둥 (Light Pillar)
       const pillar = document.createElement('div');
-      pillar.className = `tile-light-pillar ${level === 2 ? 'gold' : ''}`;
+      pillar.className = `tile-light-pillar ${level >= 3 ? 'gold' : ''}`;
       cellEl.appendChild(pillar);
       setTimeout(() => pillar.remove(), 980);
 
@@ -4605,41 +4768,43 @@
       // 5) 건설 완료 상단 홀로그램 배너
       const banner = document.createElement('div');
       banner.className = 'tile-build-banner';
-      banner.textContent = level === 2
-        ? L2(`👑 ${ownerPreset.tag} 황금 랜드마크 x2 건설!`, `👑 ${ownerPreset.tag} Nâng cấp Landmark x2!`)
-        : L2(`🏠 ${ownerPreset.tag} 3D 항구 빌딩 x1 건설!`, `🏠 ${ownerPreset.tag} Xây nhà cảng 3D x1!`);
+      banner.textContent = L2(
+        `${tier.stars} ${ownerPreset.tag} ${tier.koName} (x${level})!`,
+        `${tier.stars} ${ownerPreset.tag} ${tier.viName} (x${level})!`
+      );
       cellEl.appendChild(banner);
       setTimeout(() => banner.remove(), 1450);
 
       // 6) 해당 타일 위치에서 캔버스 별빛/컨페티 폭발 + 건설 사운드
-      spawnTileCanvasBurst(cellId, level === 2);
-      playTone(level === 2 ? 'landmark' : 'build');
+      spawnTileCanvasBurst(cellId, level >= 3);
+      playTone(level >= 3 ? 'landmark' : 'build');
     }
 
-    /* 상단 바 "3D 건설·업그레이드 이펙트!" 버튼 클릭 시 즉시 타일 위에서 건설/업그레이드 시연 */
+    /* 상단 바 "3D 건설·업그레이드 이펙트!" 버튼 클릭 시 Lv.1 → Lv.2 → Lv.3 → Lv.4 MAX 순차 시연 */
     function demoBuildUpgradeEffect() {
       const portIds = [1, 2, 4, 5, 7, 8, 10, 11];
       let targetCellId = BOARD_CELLS[state.position]?.type === 'port'
         ? state.position
         : portIds[demoPortCursor % portIds.length];
-      demoPortCursor++;
 
       const curLv = state.ownedPorts[targetCellId] || 0;
-      const nextLv = curLv === 1 ? 2 : 1;
+      const nextLv = (curLv % 4) + 1;
+      if (nextLv === 1) demoPortCursor++;
       const ownerIdx = state.gameMode === 'online4p' ? state.activePlayerIdx : 0;
+      const tier = getBuildingTier(nextLv);
 
       state.ownedPorts[targetCellId] = nextLv;
       state.portOwners[targetCellId] = ownerIdx;
 
       triggerTileBuildAnimation(targetCellId, nextLv, ownerIdx);
       updateBoardUI();
-      show3DCelebrationCard(BOARD_CELLS[targetCellId], nextLv === 2, ownerIdx);
+      show3DCelebrationCard(BOARD_CELLS[targetCellId], nextLv, ownerIdx);
       addLog(
         L2(
-          `[3D 건설 이펙트] ${BOARD_CELLS[targetCellId].name}에 ${nextLv === 2 ? '황금 랜드마크(x2)' : '3D 항구 빌딩(x1)'} 건설!`,
-          `[Hiệu ứng Xây 3D] Xây ${nextLv === 2 ? 'Tháp Landmark Vàng (x2)' : 'Nhà cảng 3D (x1)'} tại ${cName(BOARD_CELLS[targetCellId])}!`
+          `[3D 건설 이펙트] ${BOARD_CELLS[targetCellId].name}에 ${tier.koName} (Lv.${nextLv}) 건설!`,
+          `[Hiệu ứng Xây 3D] Xây ${tier.viName} (Cấp ${nextLv}) tại ${cName(BOARD_CELLS[targetCellId])}!`
         ),
-        nextLv === 2 ? 'crown.svg' : 'anchor.svg'
+        tier.img
       );
     }
 
@@ -4653,24 +4818,37 @@
       setTimeout(() => badge.remove(), 1200);
     }
 
-    function show3DCelebrationCard(cell, isUpgrade, ownerIdx = 0) {
+    function show3DCelebrationCard(cell, levelOrUpgrade, ownerIdx = 0) {
+      const lv = typeof levelOrUpgrade === 'number'
+        ? Math.max(1, Math.min(4, levelOrUpgrade))
+        : (levelOrUpgrade ? 4 : 1);
+      const tier = getBuildingTier(lv);
       const overlay = document.getElementById('celebration-overlay');
       const ownerPreset = PLAYER_PRESETS[ownerIdx] || PLAYER_PRESETS[0];
       document.getElementById('celeb-chibi-img').src = cell.chibi;
+
+      const bldgPreview = document.getElementById('celeb-bldg-preview');
+      if (bldgPreview) {
+        bldgPreview.src = tier.img;
+        bldgPreview.style.height = `${88 + lv * 12}px`;
+      }
+
       const celebMascot = document.getElementById('celeb-chibi-mascot');
       if (celebMascot) {
-        celebMascot.src = isUpgrade ? 'assets/chibi/chibi-king.png' : ownerPreset.sprite;
+        celebMascot.src = lv >= 3 ? 'assets/chibi/chibi-king.png' : ownerPreset.sprite;
       }
       document.getElementById('celeb-badge').innerHTML = `
-        <img src="assets/chibi-icons/${isUpgrade ? 'landmark-lv2.svg' : 'house-lv1.svg'}" style="width:22px;height:22px;" alt="" />
-        <span>${ownerPreset.tag} ${pName(ownerPreset)} · ${isUpgrade ? L2('3D LANDMARK x2 건설!', 'NÂNG CẤP LANDMARK x2!') : L2('3D 항구 빌딩 x1 건설!', 'XÂY NHÀ CẢNG 3D x1!')}</span>
+        <img src="${tier.img}" style="width:24px;height:24px;object-fit:contain;" alt="" />
+        <span>${ownerPreset.tag} ${pName(ownerPreset)} · Lv.${lv} ${tier.stars}</span>
       `;
-      document.getElementById('celeb-title').textContent = isUpgrade
-        ? L2(`${cell.name} 랜드마크 업그레이드!`, `Nâng cấp Landmark ${cName(cell)}!`)
-        : L2(`${cell.name} 3D 빌딩 건설 완료!`, `Hoàn tất xây cảng ${cName(cell)}!`);
-      document.getElementById('celeb-sub').textContent = isUpgrade
-        ? L2(`매턴 수익 & 통행료 +${cell.income * 2}만 원 달성!`, `Lợi nhuận & phí qua cảng +${cell.income * 2}만/lượt!`)
-        : L2(`매턴 수익 & 통행료 +${cell.income}만 원 확보!`, `Lợi nhuận & phí qua cảng +${cell.income}만/lượt!`);
+      document.getElementById('celeb-title').textContent = L2(
+        `${cell.name} · ${tier.koName}!`,
+        `${cName(cell)} · ${tier.viName}!`
+      );
+      document.getElementById('celeb-sub').textContent = L2(
+        `매턴 수익 & 통행료 +${cell.income * lv}만 원 달성! (x${lv}배)`,
+        `Lợi nhuận & phí qua cảng +${cell.income * lv}만/lượt! (x${lv})`
+      );
 
       overlay.classList.remove('show');
       void overlay.offsetWidth;
@@ -4681,7 +4859,7 @@
         overlay.classList.remove('show');
       }, 1450);
 
-      spawn3DCelebrationBurst(isUpgrade);
+      spawn3DCelebrationBurst(lv >= 3);
     }
 
     function render4PlayerHUD() {
@@ -4781,40 +4959,29 @@
           const ownerIdx = state.portOwners[cell.id] ?? 0;
           const ownerPreset = PLAYER_PRESETS[ownerIdx] || PLAYER_PRESETS[0];
 
-          cellEl.classList.toggle('owned-lv1', lv === 1);
-          cellEl.classList.toggle('owned-lv2', lv === 2);
+          for (let tierLv = 1; tierLv <= 4; tierLv++) {
+            cellEl.classList.toggle(`owned-lv${tierLv}`, lv === tierLv);
+          }
 
           const badgeSlot = document.getElementById(`badge-slot-${cell.id}`);
           const infoSlot = document.getElementById(`cell-info-${cell.id}`);
           const buildingSlot = document.getElementById(`building-slot-${cell.id}`);
           const isJustBuilt = lastBuiltCellId === cell.id;
 
-          if (lv === 1) {
-            badgeSlot.innerHTML = `<span class="owner-badge lv1" style="background:${ownerPreset.badgeBg};color:#fff;"><img src="assets/chibi-icons/house-lv1.svg" alt="" />${ownerPreset.tag} ${L2('빌딩 x1', 'Nhà x1')}</span>`;
-            infoSlot.innerHTML = `${pName(ownerPreset)} · <span class="income">+${cell.income}${L2('만/턴', 'Tr/lượt')}</span>`;
+          if (lv >= 1) {
+            const tier = getBuildingTier(lv);
+            const pillStyle = tier.pillBg || ownerPreset.badgeBg;
+            const badgeStyle = lv < 4 ? `style="background:${ownerPreset.badgeBg};color:#fff;"` : '';
+            badgeSlot.innerHTML = `<span class="owner-badge lv${lv}" ${badgeStyle}><img src="${tier.img}" alt="" />${ownerPreset.tag} Lv.${lv} ${tier.stars}</span>`;
+            infoSlot.innerHTML = `${lv === 4 ? '👑 ' : ''}${pName(ownerPreset)} · <span class="income">+${cell.income * lv}${L2('만/턴', 'Tr/lượt')}</span>`;
             if (buildingSlot) {
               buildingSlot.innerHTML = `
-                <div class="tile-building-model lv1 ${isJustBuilt ? 'just-built' : ''}">
-                  <span class="building-flag-pill" style="background:${ownerPreset.badgeBg};">${ownerPreset.tag} x1</span>
+                <div class="tile-building-model lv${lv} ${isJustBuilt ? 'just-built' : ''}">
+                  <span class="building-flag-pill" style="background:${pillStyle};">${ownerPreset.tag} · ${tier.stars}</span>
                   <div class="building-sprite-wrap">
-                    <img class="building-sprite-lv1" src="assets/chibi-icons/house-lv1.svg" alt="3D 항구 빌딩" />
+                    <img class="building-sprite-img building-sprite-lv${lv}" src="${tier.img}" alt="${tier.koName}" />
                   </div>
                   <div class="building-base-pad" style="background:${ownerPreset.color};color:${ownerPreset.color};"></div>
-                </div>
-              `;
-            }
-          } else if (lv === 2) {
-            badgeSlot.innerHTML = `<span class="owner-badge lv2"><img src="assets/chibi-icons/landmark-lv2.svg" alt="" />${ownerPreset.tag} ${L2('랜드마크 x2', 'Landmark x2')}</span>`;
-            infoSlot.innerHTML = `👑 ${pName(ownerPreset)} · <span class="income">+${cell.income * 2}${L2('만/턴', 'Tr/lượt')}</span>`;
-            if (buildingSlot) {
-              buildingSlot.innerHTML = `
-                <div class="tile-building-model lv2 ${isJustBuilt ? 'just-built' : ''}">
-                  <span class="building-flag-pill" style="background:linear-gradient(90deg,#f59e0b,#b45309);">👑 ${ownerPreset.tag} x2</span>
-                  <div class="building-sprite-wrap">
-                    <img class="building-sprite-lv2-sub" src="assets/chibi-icons/house-lv1.svg" alt="" />
-                    <img class="building-sprite-lv2-main" src="assets/chibi-icons/landmark-lv2.svg" alt="3D 랜드마크 타워" />
-                  </div>
-                  <div class="building-base-pad" style="color:#facc15;"></div>
                 </div>
               `;
             }
@@ -4868,12 +5035,14 @@
     }
 
     function addLog(message, iconFile = 'ship.svg') {
-      const cleanIcon = iconFile.replace('.png', '.svg');
+      const iconSrc = iconFile.includes('/')
+        ? iconFile
+        : `assets/chibi-icons/${iconFile.replace('.png', '.svg')}`;
       const logBox = document.getElementById('event-log');
       const item = document.createElement('div');
       item.className = 'log-entry';
       item.innerHTML = `
-        <img class="log-ico" src="assets/chibi-icons/${cleanIcon}" alt="" />
+        <img class="log-ico" src="${iconSrc}" alt="" />
         <span class="turn-tag">[${state.turn}${L2('턴', 'L')}]</span>
         <span>${message}</span>
       `;
@@ -5436,16 +5605,17 @@
 
           if (curLv === 0 && getPlayerCash(pIdx) >= cell.price) {
             applyPortBuildOrUpgrade(cell.id, 1, pIdx, cell.price, false);
-          } else if (curLv === 1 && ownerIdx === pIdx) {
-            const upCost = Math.floor(cell.price * 0.5);
+          } else if (curLv >= 1 && curLv < 4 && ownerIdx === pIdx) {
+            const upCost = getUpgradeCost(cell, curLv);
             if (getPlayerCash(pIdx) >= upCost) {
-              applyPortBuildOrUpgrade(cell.id, 2, pIdx, upCost, false);
+              applyPortBuildOrUpgrade(cell.id, curLv + 1, pIdx, upCost, false);
             }
-          } else if (curLv === 1 && ownerIdx !== pIdx) {
-            const takeoverCost = Math.floor(cell.price * 1.5);
+          } else if (curLv >= 1 && curLv < 4 && ownerIdx !== pIdx) {
+            const takeoverCost = getTakeoverCost(cell, curLv);
+            const refundAmt = getPortAssetValue(cell, curLv);
             if (getPlayerCash(pIdx) >= takeoverCost) {
-              addPlayerCash(ownerIdx, cell.price);
-              applyPortBuildOrUpgrade(cell.id, 1, pIdx, takeoverCost, false, ownerIdx);
+              addPlayerCash(ownerIdx, refundAmt);
+              applyPortBuildOrUpgrade(cell.id, curLv, pIdx, takeoverCost, false, ownerIdx, refundAmt);
             }
           }
         } else {
@@ -5684,15 +5854,16 @@
         const myCash = getPlayerCash(myIdx);
 
         if (currentLv === 0) {
+          const lv1Tier = getBuildingTier(1);
           if (myCash >= cell.price) {
             fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-              `현재 <strong>${cell.name}</strong>은(는) 빈 항구입니다.<br>인수가 <strong>${formatMoney(cell.price)}</strong>을 지불하고 <strong>3D 항구 빌딩(x1)</strong>을 건설할까요? (매턴 수익 +${formatMoney(cell.income)})`,
-              `Hiện tại <strong>${cName(cell)}</strong> đang trống.<br>Bạn có muốn chi <strong>${formatMoney(cell.price)}</strong> để <strong>Mua cảng & Xây Nhà 3D (x1)</strong> không? (Thu nhập mỗi lượt +${formatMoney(cell.income)})`
+              `현재 <strong>${cell.name}</strong>은(는) 빈 항구입니다.<br>인수가 <strong>${formatMoney(cell.price)}</strong>을 지불하고 <strong>${lv1Tier.koName} (Lv.1)</strong>을 건설할까요? (매턴 수익 +${formatMoney(cell.income)})`,
+              `Hiện tại <strong>${cName(cell)}</strong> đang trống.<br>Bạn có muốn chi <strong>${formatMoney(cell.price)}</strong> để <strong>Mua cảng & Xây ${lv1Tier.viName} (Cấp 1)</strong> không? (Thu nhập mỗi lượt +${formatMoney(cell.income)})`
             )}`;
             fbActions.innerHTML = `
               <button type="button" class="action-btn btn-buy" onclick="buyPort(${cell.id})">
-                <img src="assets/chibi-icons/house-lv1.svg" style="width:24px;height:24px;" alt="" />
-                ${L2(`3D 빌딩 건설·인수 (-${cell.price}만)`, `Mua & Xây Nhà 3D (-${cell.price}Tr)`)}
+                <img src="${lv1Tier.img}" style="width:28px;height:28px;object-fit:contain;" alt="" />
+                ${L2(`Lv.1 3D 건설·인수 (-${cell.price}만)`, `Mua & Xây Cấp 1 (-${cell.price}Tr)`)}
               </button>
               <button type="button" class="action-btn btn-close" onclick="closeModalAndFinishTurn()">${L2('지나가기', 'Bỏ qua')}</button>
             `;
@@ -5705,36 +5876,38 @@
               <button type="button" class="action-btn btn-close" onclick="closeModalAndFinishTurn()">${L('확인', 'Xác nhận')}</button>
             `;
           }
-        } else if (currentLv === 1 && (state.gameMode === 'solo1p' || ownerIdx === myIdx)) {
-          const upgradeCost = Math.floor(cell.price * 0.5);
+        } else if (currentLv >= 1 && currentLv < 4 && (state.gameMode === 'solo1p' || ownerIdx === myIdx)) {
+          const nextLv = currentLv + 1;
+          const nextTier = getBuildingTier(nextLv);
+          const upgradeCost = getUpgradeCost(cell, currentLv);
           if (myCash >= upgradeCost) {
             fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-              `내 항구 <strong>${cell.name}</strong>에 도착했습니다!<br>인수가의 50%인 <strong>${formatMoney(upgradeCost)}</strong>을 지불해 <strong>3D 황금 랜드마크(x2) 업그레이드</strong>를 건설할까요? (매턴 수익 ${cell.income}만 → ${cell.income * 2}만)`,
-              `Bạn đã quay lại cảng <strong>${cName(cell)}</strong> của mình!<br>Chi 50% giá cảng (<strong>${formatMoney(upgradeCost)}</strong>) để <strong>Nâng cấp Tháp Landmark Vàng 3D (x2)</strong> chứ? (Thu nhập ${cell.income}Tr → ${cell.income * 2}Tr/lượt)`
+              `내 항구 <strong>${cell.name} (Lv.${currentLv})</strong>에 도착했습니다!<br>비용 <strong>${formatMoney(upgradeCost)}</strong>을 투자해 더 높이 솟는 <strong>${nextTier.koName} (Lv.${nextLv})</strong>로 증축할까요? (매턴 수익 ${cell.income * currentLv}만 → <strong>${cell.income * nextLv}만</strong>)`,
+              `Bạn đã quay lại cảng <strong>${cName(cell)} (Cấp ${currentLv})</strong> của mình!<br>Chi <strong>${formatMoney(upgradeCost)}</strong> để <strong>Nâng cấp lên ${nextTier.viName} (Cấp ${nextLv})</strong> cao hơn hẳn chứ? (Thu nhập ${cell.income * currentLv}Tr → <strong>${cell.income * nextLv}Tr/lượt</strong>)`
             )}`;
             fbActions.innerHTML = `
               <button type="button" class="action-btn btn-upgrade" onclick="upgradePort(${cell.id})">
-                <img src="assets/chibi-icons/landmark-lv2.svg" style="width:24px;height:24px;" alt="" />
-                ${L2(`3D 랜드마크 건설 (-${upgradeCost}만)`, `Nâng Cấp Landmark 3D (-${upgradeCost}Tr)`)}
+                <img src="${nextTier.img}" style="width:28px;height:28px;object-fit:contain;" alt="" />
+                ${L2(`Lv.${nextLv} 증축 업그레이드 (-${upgradeCost}만)`, `Nâng Cấp Cấp ${nextLv} (-${upgradeCost}Tr)`)}
               </button>
               <button type="button" class="action-btn btn-close" onclick="closeModalAndFinishTurn()">${L2('유지하기', 'Giữ nguyên')}</button>
             `;
           } else {
             fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-              `업그레이드 비용(${formatMoney(upgradeCost)})이 부족하여 현재 상태(x1)를 유지합니다.`,
-              `Không đủ chi phí nâng cấp (${formatMoney(upgradeCost)}), giữ nguyên cấp độ hiện tại (x1).`
+              `Lv.${nextLv} 증축 비용(${formatMoney(upgradeCost)})이 부족하여 현재 단계(Lv.${currentLv})를 유지합니다.`,
+              `Không đủ chi phí nâng cấp Cấp ${nextLv} (${formatMoney(upgradeCost)}), giữ nguyên Cấp ${currentLv}.`
             )}`;
             fbActions.innerHTML = `
               <button type="button" class="action-btn btn-close" onclick="closeModalAndFinishTurn()">${L('확인', 'Xác nhận')}</button>
             `;
           }
-        } else if (currentLv === 1 && state.gameMode === 'online4p' && ownerIdx !== myIdx) {
-          const takeoverCost = Math.floor(cell.price * 1.5);
+        } else if (currentLv >= 1 && currentLv < 4 && state.gameMode === 'online4p' && ownerIdx !== myIdx) {
+          const takeoverCost = getTakeoverCost(cell, currentLv);
           const prevOwner = state.players[ownerIdx];
           if (myCash >= takeoverCost) {
             fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-              `현재 <strong>${prevOwner.tag} ${prevOwner.name}</strong>의 항구입니다!<br>인수 비용 <strong>${formatMoney(takeoverCost)}</strong>을 지불하고 내 항구로 <strong>강제 인수(Takeover)</strong>할까요?`,
-              `Đây đang là cảng của <strong>${prevOwner.tag} ${pName(prevOwner)}</strong>!<br>Bạn có muốn chi <strong>${formatMoney(takeoverCost)}</strong> để <strong>Mua Đứt Cảng (Takeover)</strong> về tay mình không?`
+              `현재 <strong>${prevOwner.tag} ${prevOwner.name}</strong>의 <strong>Lv.${currentLv}</strong> 항구입니다!<br>인수 비용 <strong>${formatMoney(takeoverCost)}</strong>을 지불하고 내 항구로 <strong>강제 인수(Takeover)</strong>할까요?`,
+              `Đây đang là cảng <strong>Cấp ${currentLv}</strong> của <strong>${prevOwner.tag} ${pName(prevOwner)}</strong>!<br>Bạn có muốn chi <strong>${formatMoney(takeoverCost)}</strong> để <strong>Mua Đứt Cảng (Takeover)</strong> về tay mình không?`
             )}`;
             fbActions.innerHTML = `
               <button type="button" class="action-btn btn-upgrade" onclick="takeoverOtherPort(${cell.id}, ${ownerIdx}, ${takeoverCost})">
@@ -5745,17 +5918,21 @@
             `;
           } else {
             fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-              `다른 플레이어의 항구 인수 비용(${formatMoney(takeoverCost)})이 부족합니다.`,
-              `Không đủ tiền mặt (${formatMoney(takeoverCost)}) để mua lại cảng của đối thủ.`
+              `다른 플레이어의 Lv.${currentLv} 항구 인수 비용(${formatMoney(takeoverCost)})이 부족합니다.`,
+              `Không đủ tiền mặt (${formatMoney(takeoverCost)}) để mua lại cảng Cấp ${currentLv} của đối thủ.`
             )}`;
             fbActions.innerHTML = `
               <button type="button" class="action-btn btn-close" onclick="closeModalAndFinishTurn()">${L('확인', 'Xác nhận')}</button>
             `;
           }
         } else {
+          const maxTier = getBuildingTier(4);
+          const protectedNote = (state.gameMode === 'online4p' && ownerIdx !== myIdx)
+            ? L2(' (상대의 Lv.4 MAX 황금 랜드마크는 강제 인수가 불가능합니다!)', ' (Siêu Tháp Lv.4 MAX của đối thủ được bảo vệ, không thể mua đứt!)')
+            : '';
           fbDesc.innerHTML = `${expHtml}<br><br>${L2(
-            `<strong>${cell.name}</strong>은(는) 이미 최고 단계 <strong>3D 황금 랜드마크(x2)</strong>로 건설된 항구입니다!`,
-            `<strong>${cName(cell)}</strong> đã được nâng cấp tối đa lên <strong>Tháp Landmark Vàng 3D (x2)</strong>!`
+            `<strong>${cell.name}</strong>은(는) 이미 최고 단계 <strong>${maxTier.koName}</strong>으로 완공된 항구입니다!${protectedNote}`,
+            `<strong>${cName(cell)}</strong> đã đạt đỉnh tối đa <strong>${maxTier.viName}</strong>!${protectedNote}`
           )}`;
           fbActions.innerHTML = `
             <button type="button" class="action-btn btn-buy" onclick="closeModalAndFinishTurn()">${L('확인', 'Xác nhận')}</button>
@@ -5776,35 +5953,26 @@
       }
     }
 
-    function applyPortBuildOrUpgrade(cellId, level, ownerIdx, cost, fromRemote = false, takeoverPrevOwner = null) {
+    function applyPortBuildOrUpgrade(cellId, level, ownerIdx, cost, fromRemote = false, takeoverPrevOwner = null, refundAmt = null) {
       const cell = BOARD_CELLS[cellId];
       if (!cell) return;
+      const tier = getBuildingTier(level);
       addPlayerCash(ownerIdx, -cost);
       state.ownedPorts[cellId] = level;
       state.portOwners[cellId] = ownerIdx;
 
       const ownerPreset = PLAYER_PRESETS[ownerIdx] || PLAYER_PRESETS[0];
-      if (level === 1) {
-        addLog(
-          L2(
-            `🏗️ ${ownerPreset.tag} ${ownerPreset.name} · [${cell.name}] 3D 항구 빌딩(x1) 건설 완료! (매턴 +${cell.income}만)`,
-            `🏗️ ${ownerPreset.tag} ${pName(ownerPreset)} · Xây dựng Nhà Cảng 3D (x1) tại [${cName(cell)}]! (+${cell.income}Tr/lượt)`
-          ),
-          'house-lv1.svg'
-        );
-      } else {
-        addLog(
-          L2(
-            `👑 ${ownerPreset.tag} ${ownerPreset.name} · [${cell.name}] 3D 황금 랜드마크(x2) 업그레이드 완성! (매턴 +${cell.income * 2}만)`,
-            `👑 ${ownerPreset.tag} ${pName(ownerPreset)} · Nâng cấp Tháp Landmark Vàng 3D (x2) tại [${cName(cell)}]! (+${cell.income * 2}Tr/lượt)`
-          ),
-          'landmark-lv2.svg'
-        );
-      }
+      addLog(
+        L2(
+          `${level >= 4 ? '👑' : '🏗️'} ${ownerPreset.tag} ${ownerPreset.name} · [${cell.name}] ${tier.koName} (Lv.${level}) 완성! (매턴 +${cell.income * level}만)`,
+          `${level >= 4 ? '👑' : '🏗️'} ${ownerPreset.tag} ${pName(ownerPreset)} · Hoàn tất ${tier.viName} (Cấp ${level}) tại [${cName(cell)}]! (+${cell.income * level}Tr/lượt)`
+        ),
+        tier.img
+      );
 
       triggerTileBuildAnimation(cellId, level, ownerIdx);
       updateBoardUI();
-      show3DCelebrationCard(cell, level === 2, ownerIdx);
+      show3DCelebrationCard(cell, level, ownerIdx);
 
       if (!fromRemote && state.gameMode === 'online4p') {
         broadcastNetMessage({
@@ -5813,7 +5981,8 @@
           level,
           ownerIdx,
           cost,
-          takeoverPrevOwner
+          takeoverPrevOwner,
+          refundAmt
         });
       }
     }
@@ -5830,9 +5999,15 @@
     function upgradePort(cellId) {
       const cell = BOARD_CELLS[cellId];
       const myIdx = getControllablePlayerIdx();
-      const upgradeCost = Math.floor(cell.price * 0.5);
+      const curLv = state.ownedPorts[cellId] || 1;
+      if (curLv >= 4) {
+        closeModalAndFinishTurn();
+        return;
+      }
+      const nextLv = curLv + 1;
+      const upgradeCost = getUpgradeCost(cell, curLv);
       if (getPlayerCash(myIdx) >= upgradeCost) {
-        applyPortBuildOrUpgrade(cellId, 2, myIdx, upgradeCost, false);
+        applyPortBuildOrUpgrade(cellId, nextLv, myIdx, upgradeCost, false);
       }
       closeModalAndFinishTurn();
     }
@@ -5840,9 +6015,11 @@
     function takeoverOtherPort(cellId, prevOwnerIdx, takeoverCost) {
       const cell = BOARD_CELLS[cellId];
       const myIdx = getControllablePlayerIdx();
+      const curLv = state.ownedPorts[cellId] || 1;
+      const refundAmt = getPortAssetValue(cell, curLv);
       if (getPlayerCash(myIdx) >= takeoverCost) {
-        addPlayerCash(prevOwnerIdx, cell.price);
-        applyPortBuildOrUpgrade(cellId, 1, myIdx, takeoverCost, false, prevOwnerIdx);
+        addPlayerCash(prevOwnerIdx, refundAmt);
+        applyPortBuildOrUpgrade(cellId, curLv, myIdx, takeoverCost, false, prevOwnerIdx, refundAmt);
       }
       closeModalAndFinishTurn();
     }
@@ -6047,7 +6224,7 @@
       const targetId = myPortIds.includes(state.position) ? state.position : myPortIds[0];
       const cell = BOARD_CELLS[targetId];
       const lv = state.ownedPorts[targetId] || 1;
-      const baseValue = lv === 2 ? Math.round(cell.price * 1.5) : cell.price;
+      const baseValue = getPortAssetValue(cell, lv);
       const sellPrice = Math.round(baseValue * 0.8);
 
       delete state.ownedPorts[targetId];
