@@ -6,42 +6,43 @@
   <title>한국 항구 퀴즈 마블 - 4인 온라인 & 3D 치비 건설 에디션</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Gowun+Dodum&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Jua&family=Noto+Sans+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- WebRTC P2P 4인 온라인 멀티플레이어 엔진 (PeerJS) -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     /* =========================================================================
-       귀엽고 친근한 한국어 & 베트남어 치비(Chibi) 전용 웹폰트 (CookieRun + Baloo 2 + Nunito)
+       한국어 & 베트남어 완벽 호환 고해상도 타이포그래피 시스템
+       - 베트남어/병기 모드: Baloo 2 + Be Vietnam Pro (베트남어 성조 깨짐 0%) + Jua / Pretendard
+       - 순수 한국어(ko) 모드: Jua + Pretendard Variable + Noto Sans KR (100% 한국형 캐주얼 게임 폰트)
        ========================================================================= */
-    @font-face {
-      font-family: 'CookieRun-Regular';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Regular.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'CookieRun-Bold';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Bold.woff') format('woff');
-      font-weight: bold;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'NanumSquareRound';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
+    :root {
+      --font-chibi-title: 'Baloo 2', 'Be Vietnam Pro', 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      --font-chibi-body: 'Be Vietnam Pro', 'Pretendard Variable', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-cartoon: var(--font-chibi-title);
+      --ink-dark: #1e293b;
+      --ink-navy: #1e3a8a;
+      --chibi-outline: #1e3a8a;
     }
 
-    :root {
-      --font-chibi-title: 'CookieRun-Bold', 'Baloo 2', 'Nunito', 'CookieRun-Regular', 'Fredoka', 'NanumSquareRound', sans-serif;
-      --font-chibi-body: 'NanumSquareRound', 'Nunito', 'Baloo 2', 'CookieRun-Regular', 'Gowun Dodum', 'Malgun Gothic', sans-serif;
-      --font-cartoon: var(--font-chibi-title);
-      --ink-dark: #2b2118;
-      --ink-navy: #253b6e;
-      --chibi-outline: #3b2818;
+    html[data-lang="ko"] {
+      --font-chibi-title: 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      --font-chibi-body: 'Pretendard Variable', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    /* 병기(Song Ngữ) 모드 버튼 2줄 깔끔 정렬 */
+    .bi-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.18;
+      gap: 1px;
+    }
+    .bi-stack .bi-sub {
+      font-family: var(--font-chibi-body);
+      font-size: 0.78em;
+      font-weight: 700;
+      opacity: 0.9;
     }
 
     /* 글로벌 한/베 2개국어 실시간 전환 바 (🇻🇳 Tiếng Việt / 🇰🇷+🇻🇳 Song Ngữ / 🇰🇷 한국어) */
@@ -107,13 +108,15 @@
 
     body {
       font-family: var(--font-chibi-body);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
+      line-height: 1.4;
       background:
         radial-gradient(circle at 20% 15%, rgba(254, 240, 138, 0.35) 0%, transparent 40%),
         radial-gradient(circle at 50% 22%, #67e8f9 0%, #38bdf8 52%, #0284c7 100%);
       color: var(--ink-dark);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -153,6 +156,18 @@
     .rank-title,
     .stat-value {
       font-family: var(--font-chibi-title);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    html[data-lang="ko"] h1,
+    html[data-lang="ko"] h2,
+    html[data-lang="ko"] h3,
+    html[data-lang="ko"] .game-title,
+    html[data-lang="ko"] .cartoon-primary-btn,
+    html[data-lang="ko"] .modal-title,
+    html[data-lang="ko"] .celebration-title,
+    html[data-lang="ko"] .rank-title {
+      font-weight: 400; /* Jua 웹폰트 네이티브 굵기 최적화 (번짐 방지) */
       letter-spacing: 0.01em;
     }
 
@@ -302,28 +317,32 @@
     }
 
     .game-title {
-      font-size: 2.5rem;
-      line-height: 1.08;
-      letter-spacing: 0.5px;
+      font-size: 2.25rem;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
       color: #ffffff;
       text-shadow:
-        0 5px 0 #1e3a8a,
-        -2.5px -2.5px 0 #1e3a8a,
-        2.5px -2.5px 0 #1e3a8a,
-        -2.5px 2.5px 0 #1e3a8a,
-        2.5px 2.5px 0 #1e3a8a;
+        0 4px 0 #1e3a8a,
+        -2px -2px 0 #1e3a8a,
+        2px -2px 0 #1e3a8a,
+        -2px 2px 0 #1e3a8a,
+        2px 2px 0 #1e3a8a;
       z-index: 2;
+      max-width: 88%;
     }
 
     .game-subtitle {
       margin-top: 6px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.86);
       color: #fef08a;
-      padding: 4px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.35;
       z-index: 2;
-      border: 2px solid #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      max-width: 92%;
     }
 
     .best-record-box {
@@ -2092,9 +2111,12 @@
       border-radius: 28px;
       width: 100%;
       max-width: 520px;
+      max-height: 92dvh;
       padding: 20px;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-cartoon-stage {
@@ -2487,77 +2509,6 @@
       border-bottom: 2px dashed #cbd5e1;
     }
 
-    @media (max-width: 740px) {
-      body { padding: 4px; align-items: flex-start; }
-      .cartoon-panel { padding: 12px 12px; border-radius: 22px; }
-      .cartoon-hero-stage { height: 125px; padding: 10px; margin-bottom: 10px; }
-      .game-title { font-size: 1.45rem; }
-      .game-subtitle { font-size: 0.74rem; padding: 3px 10px; }
-      .board-top-bar { flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 6px; }
-      .board-top-title { font-size: 0.78rem; padding: 4px 10px; width: 100%; justify-content: center; }
-      .cam-btn-group { flex-wrap: wrap; justify-content: center; width: 100%; gap: 4px; }
-      .view-toggle-btn { font-size: 0.72rem; padding: 4px 9px; }
-      .marble-top-turn-banner { font-size: 0.88rem; padding: 5px 10px; margin-bottom: 6px; }
-      .board-stage { padding: 4px 0 10px 0; }
-      .board-wrapper {
-        gap: 5px;
-        padding: 7px;
-        border-radius: 20px;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: repeat(4, minmax(104px, auto));
-      }
-      .board-wrapper.cam-3d,
-      .board-wrapper.cam-iso { transform: none; }
-      .cell { min-height: 104px; }
-      .cell-pedestal { padding: 4px 4px 5px 4px; border-radius: 14px; border-width: 2.5px; }
-      .chibi-3d-block { margin: -8px 1px 3px 1px; }
-      .chibi-block-top { height: 54px; border-width: 2px; }
-      .chibi-block-cliff { height: 8px; }
-      .cell-mini-ico { width: 15px; height: 15px; }
-      .cell-name { font-size: 0.68rem; line-height: 1.1; }
-      .cell-sub-tag { display: none; }
-      .cell-info { font-size: 0.58rem; padding: 2px 3px; border-radius: 7px; }
-      .ship-token { width: 48px; height: 72px; top: -28px; right: 1px; }
-      .ship-token img.pawn-char-sprite { width: 44px; height: 56px; }
-      .pawn-pedestal-ring { width: 36px; height: 12px; }
-      .tile-3d-building-slot { left: 2px; bottom: 14px; }
-      .building-flag-pill { font-size: 0.48rem; padding: 1px 4px; border-width: 1.5px; }
-      .building-sprite-lv1 { height: 36px; }
-      .building-sprite-lv2 { height: 48px; }
-      .building-sprite-lv3 { height: 62px; }
-      .building-sprite-lv4 { height: 80px; }
-      .building-base-pad { width: 34px; height: 9px; margin-top: -5px; }
-      .tile-building-model.lv2 .building-base-pad { width: 40px; height: 10px; }
-      .tile-building-model.lv3 .building-base-pad { width: 46px; height: 11px; }
-      .tile-building-model.lv4 .building-base-pad { width: 52px; height: 12px; }
-      .center-dashboard { padding: 6px; border-radius: 16px; }
-      .my-turn-floating-box {
-        width: 100%;
-        max-width: 100%;
-        padding: 6px;
-        gap: 4px;
-        background: rgba(254, 243, 199, 0.95);
-      }
-      .roll-btn { padding: 7px 8px; font-size: 0.82rem; }
-      .sell-asset-btn { padding: 4px 7px; font-size: 0.68rem; }
-      .my-turn-port-pill { display: none; }
-      .cube-dice-anchor { left: 50%; top: 56%; transform: scale(0.78); }
-      .dice-floor-shadow, .dice-impact-ring { left: 50%; top: 64%; }
-      .log-box { height: 44px; font-size: 0.65rem; padding: 4px 6px; }
-      .marble-4p-hud-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
-      .hud-4p-avatar { width: 36px; height: 40px; margin-right: 6px; }
-      .hud-4p-title { font-size: 0.66rem; }
-      .hud-4p-gold { font-size: 0.76rem; }
-      .marble-bottom-hud { flex-direction: column; gap: 8px; }
-      .marble-player-card { min-width: 0; width: 100%; }
-      .hero-chibi-mascot-left, .hero-chibi-mascot-right { display: none; }
-      .mode-switch-tabs { gap: 6px; }
-      .mode-tab-btn { padding: 8px 6px; font-size: 0.78rem; flex-direction: column; gap: 3px; }
-      .global-top-nav { flex-direction: column; align-items: stretch; gap: 6px; }
-      .global-nav-left { justify-content: center; flex-wrap: wrap; }
-      .global-top-nav .global-lang-bar { justify-content: center; width: 100%; }
-    }
-
     /* ================= 글로벌 상단 홈 / 설정 네비게이션 & 설정 모달 ================= */
     .global-top-nav {
       display: flex;
@@ -2700,6 +2651,528 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
+
+    /* ================= 모바일 / 스마트폰 반응형 최적화 (<= 740px & <= 460px) ================= */
+    @media (max-width: 740px) {
+      body {
+        padding: 6px 5px 14px 5px;
+        align-items: flex-start;
+      }
+
+      /* 1) 상단 글로벌 네비게이션 + 언어 바 초슬림 정렬 */
+      .global-top-nav {
+        gap: 5px;
+        margin-bottom: 6px;
+        justify-content: space-between;
+      }
+      .global-nav-left {
+        gap: 4px;
+      }
+      .top-nav-pill-btn {
+        font-size: 0.72rem;
+        padding: 4px 9px;
+        border-width: 2px;
+        box-shadow: 0 2px 0 #1e3a8a;
+        gap: 4px;
+      }
+      .global-lang-bar {
+        padding: 3px 5px;
+        gap: 3px;
+        border-width: 2px;
+        box-shadow: 0 2px 0 #1e3a8a;
+      }
+      .lang-bar-label {
+        display: none;
+      }
+      .lang-pill-btn {
+        font-size: 0.7rem;
+        padding: 3px 7px;
+      }
+
+      /* 2) 시작(홈) 화면 최적화 */
+      .cartoon-panel {
+        padding: 12px 10px;
+        border-width: 3.5px;
+        border-radius: 22px;
+        box-shadow: 0 8px 0 #1e3a8a, 0 14px 28px rgba(3, 105, 161, 0.45);
+      }
+      .cartoon-hero-stage {
+        height: auto;
+        min-height: 136px;
+        padding: 12px 10px;
+        margin-bottom: 10px;
+        border-width: 3px;
+        box-shadow: 0 4px 0 #1e3a8a;
+      }
+      .hero-chibi-mascot-left,
+      .hero-chibi-mascot-right {
+        display: none;
+      }
+      .hero-ribbon {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+        border-width: 2px;
+        box-shadow: 0 2px 0 #1e3a8a;
+      }
+      .game-title {
+        font-size: 1.42rem;
+        line-height: 1.2;
+        max-width: 98%;
+        text-shadow:
+          0 3px 0 #1e3a8a,
+          -1.5px -1.5px 0 #1e3a8a,
+          1.5px -1.5px 0 #1e3a8a,
+          -1.5px 1.5px 0 #1e3a8a,
+          1.5px 1.5px 0 #1e3a8a;
+      }
+      .game-subtitle {
+        font-size: 0.73rem;
+        padding: 4px 10px;
+        border-radius: 14px;
+        max-width: 98%;
+        line-height: 1.35;
+      }
+      .cartoon-primary-btn {
+        padding: 11px 12px;
+        font-size: 0.96rem;
+        border-radius: 16px;
+        border-width: 3px;
+        box-shadow: 0 5px 0 #1e3a8a;
+        margin-bottom: 10px !important;
+      }
+      .cartoon-primary-btn img {
+        width: 26px !important;
+        height: 26px !important;
+      }
+      .mode-switch-tabs {
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      .mode-tab-btn {
+        padding: 7px 4px;
+        font-size: 0.74rem;
+        border-radius: 14px;
+        border-width: 2.5px;
+        box-shadow: 0 3px 0 #94a3b8;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .mode-tab-btn.active {
+        box-shadow: 0 3px 0 #1e3a8a;
+      }
+      .mode-tab-btn img {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      .online-lobby-box {
+        padding: 9px 8px;
+        border-radius: 16px;
+        border-width: 2.5px;
+      }
+      #submode-2p-bar {
+        gap: 5px !important;
+        margin-bottom: 8px !important;
+      }
+      #submode-2p-bar .mini-lobby-btn {
+        font-size: 0.72rem !important;
+        padding: 7px 6px !important;
+        line-height: 1.25;
+      }
+      .online-room-bar {
+        padding: 7px 8px;
+        gap: 6px;
+      }
+      .room-code-input {
+        font-size: 16px; /* iOS Safari 입력 시 화면 강제 확대 방지 */
+        padding: 4px 6px;
+      }
+      .online-status-pill {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        line-height: 1.3;
+        text-align: center;
+      }
+      .online-slots-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px;
+      }
+      .settings-drawer {
+        padding: 9px 11px;
+        border-radius: 15px;
+        border-width: 2.5px;
+      }
+      .settings-drawer summary {
+        font-size: 0.8rem;
+      }
+      .char-select-grid,
+      .difficulty-buttons {
+        gap: 7px;
+      }
+      .char-select-btn,
+      .diff-btn {
+        padding: 8px 8px;
+        border-radius: 14px;
+      }
+      .rules-box {
+        padding: 10px 12px;
+      }
+      .rules-list {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      /* 3) 게임 보드판 화면 상단 바 & 4x4 보드 최적화 */
+      .board-top-bar {
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+        margin-bottom: 5px;
+      }
+      .board-top-title {
+        font-size: 0.76rem;
+        padding: 4px 10px;
+        width: 100%;
+        justify-content: center;
+        border-width: 2.5px;
+      }
+      /* 상단 글로벌 바에 홈/설정 버튼이 이미 있으므로 모바일 보드 툴바에서는 중복 숨김 */
+      #ingame-home-btn-el,
+      #ingame-settings-btn-el {
+        display: none;
+      }
+      .cam-btn-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 4px;
+      }
+      .view-toggle-btn {
+        font-size: 0.68rem;
+        padding: 4px 8px;
+        border-width: 2px;
+      }
+      .marble-top-turn-banner {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        margin-bottom: 5px;
+      }
+      .board-stage {
+        padding: 2px 0 6px 0;
+      }
+      .board-wrapper {
+        gap: 4px;
+        padding: 5px;
+        border-width: 3.5px;
+        border-radius: 18px;
+        box-shadow: 0 8px 0 #0369a1, 0 12px 0 #1e3a8a, 0 18px 30px rgba(2, 12, 27, 0.45);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(4, minmax(98px, auto));
+      }
+      .board-wrapper.cam-3d,
+      .board-wrapper.cam-iso {
+        transform: none;
+      }
+      .cell {
+        min-height: 98px;
+      }
+      .cell-pedestal {
+        padding: 3px 3px 4px 3px;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 4px 0 #1e3a8a;
+      }
+      .chibi-3d-block {
+        margin: -6px 0 2px 0;
+      }
+      .cell.owned-lv1 .chibi-3d-block { transform: translateY(-3px); }
+      .cell.owned-lv2 .chibi-3d-block { transform: translateY(-5px); }
+      .cell.owned-lv3 .chibi-3d-block { transform: translateY(-7px); }
+      .cell.owned-lv4 .chibi-3d-block { transform: translateY(-9px); }
+      .chibi-block-top {
+        height: 48px;
+        border-radius: 10px 10px 4px 4px;
+        border-width: 1.5px;
+        outline-width: 2px;
+      }
+      .chibi-block-cliff { height: 7px; border-width: 2px; }
+      .cell.owned-lv1 .chibi-block-cliff { height: 9px; }
+      .cell.owned-lv2 .chibi-block-cliff { height: 11px; }
+      .cell.owned-lv3 .chibi-block-cliff { height: 13px; }
+      .cell.owned-lv4 .chibi-block-cliff { height: 16px; }
+      .chibi-block-header {
+        top: 3px;
+        left: 3px;
+        right: 3px;
+      }
+      .cell-num {
+        font-size: 0.54rem;
+        padding: 1px 4px;
+        border-width: 1.5px;
+      }
+      .owner-badge {
+        font-size: 0.5rem;
+        padding: 1px 4px;
+        border-width: 1.5px;
+        max-width: 54px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .owner-badge img {
+        width: 9px;
+        height: 9px;
+      }
+      .cell-title-row {
+        justify-content: center;
+      }
+      .cell-name-wrap {
+        max-width: 100%;
+        justify-content: center;
+        gap: 2px;
+      }
+      .cell-mini-ico {
+        width: 12px;
+        height: 12px;
+      }
+      .cell-name {
+        font-size: 0.65rem;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cell-sub-tag {
+        display: none;
+      }
+      .cell-info {
+        font-size: 0.53rem;
+        line-height: 1.15;
+        padding: 2px 2px;
+        border-radius: 6px;
+        border-width: 1.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* 모바일 칸 내부 4인 캐릭터 말 간격 최적화 (이웃 칸 침범 방지) */
+      .ship-token {
+        width: 40px;
+        height: 60px;
+        top: -22px;
+        right: 0;
+      }
+      .ship-token img.pawn-char-sprite {
+        width: 36px;
+        height: 46px;
+      }
+      .pawn-pedestal-ring {
+        width: 30px;
+        height: 9px;
+      }
+      .pawn-player-tag {
+        font-size: 0.5rem;
+        padding: 0 4px;
+      }
+      .ship-token.slot-0 { right: 0px;  top: -22px; }
+      .ship-token.slot-1 { right: 18px; top: -25px; transform: scale(0.9); }
+      .ship-token.slot-2 { right: 34px; top: -22px; transform: scale(0.86); }
+      .ship-token.slot-3 { right: 10px; top: -35px; transform: scale(0.84); }
+
+      /* 모바일 4단계 3D 건물 비율 (위쪽 타일 텍스트를 가리지 않도록 높이 정밀 조정) */
+      .tile-3d-building-slot { left: 2px; bottom: 9px; }
+      .building-flag-pill { display: none; }
+      .building-sprite-lv1 { height: 28px; }
+      .building-sprite-lv2 { height: 36px; }
+      .building-sprite-lv3 { height: 45px; }
+      .building-sprite-lv4 { height: 55px; }
+      .building-base-pad { width: 28px; height: 7px; margin-top: -4px; border-width: 1.5px; }
+      .tile-building-model.lv2 .building-base-pad { width: 32px; height: 8px; }
+      .tile-building-model.lv3 .building-base-pad { width: 36px; height: 9px; }
+      .tile-building-model.lv4 .building-base-pad { width: 42px; height: 10px; }
+
+      /* 중앙 광장: 상단 분수대(3D 주사위 공간 확보) + 하단 컨트롤 박스 깔끔 분리 */
+      .center-dashboard {
+        padding: 5px;
+        border-radius: 15px;
+        border-width: 2.5px;
+        outline-width: 2.5px;
+        justify-content: flex-end;
+        gap: 3px;
+      }
+      .plaza-watermark {
+        font-size: 0.95rem;
+        top: 26%;
+        padding: 3px 8px;
+      }
+      .cube-dice-anchor {
+        left: 50%;
+        top: 28%;
+        transform: scale(0.64);
+      }
+      .dice-floor-shadow,
+      .dice-impact-ring {
+        left: 50%;
+        top: 38%;
+      }
+      .dice-result-callout {
+        top: 6%;
+        left: 50%;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+      }
+      .my-turn-floating-box {
+        width: 100%;
+        max-width: 100%;
+        margin-top: auto;
+        padding: 4px 5px;
+        gap: 3px;
+        border-radius: 11px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #78350f;
+        background: rgba(254, 243, 199, 0.95);
+      }
+      .my-turn-ribbon {
+        display: none;
+      }
+      .roll-btn {
+        padding: 5px 7px;
+        font-size: 0.76rem;
+        border-radius: 9px;
+        border-width: 2px;
+      }
+      .roll-btn-left img {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      #ui-roll-btn-main {
+        font-size: 0.76rem !important;
+      }
+      #ui-roll-btn-sub {
+        display: none;
+      }
+      .dice-box {
+        width: 26px;
+        height: 26px;
+        padding: 3px;
+      }
+      .sell-asset-btn {
+        padding: 3px 6px;
+        font-size: 0.65rem;
+        border-radius: 8px;
+        border-width: 1.5px;
+      }
+      #ui-sell-btn-sub,
+      .my-turn-port-pill {
+        display: none;
+      }
+      .log-box {
+        height: 28px;
+        font-size: 0.6rem;
+        padding: 3px 6px;
+        border-radius: 8px;
+        scrollbar-width: none;
+      }
+      .log-box::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* 하단 플레이어 HUD & 모달창 모바일 최적화 */
+      .marble-4p-hud-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px 6px;
+        margin-top: 10px !important;
+      }
+      .hud-4p-card {
+        padding: 10px 6px 6px 6px;
+        border-radius: 12px;
+      }
+      .hud-4p-rank {
+        top: -8px;
+        right: 6px;
+        font-size: 0.56rem;
+        padding: 1px 5px;
+      }
+      .hud-4p-avatar {
+        width: 34px;
+        height: 38px;
+        margin-right: 5px;
+      }
+      .hud-4p-title { font-size: 0.62rem; max-width: 78%; }
+      .hud-4p-gold { font-size: 0.72rem; white-space: nowrap; }
+      .hud-4p-asset { font-size: 0.68rem; white-space: nowrap; }
+      .hud-4p-line { font-size: 0.6rem; gap: 4px; align-items: center; }
+      .marble-bottom-hud {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .marble-player-card {
+        min-width: 0;
+        width: 100%;
+        padding: 8px 10px;
+      }
+      .modal-overlay {
+        padding: 8px;
+      }
+      .modal-card {
+        padding: 13px 12px;
+        border-radius: 20px;
+        border-width: 3.5px;
+        box-shadow: 0 7px 0 #1e3a8a, 0 16px 32px rgba(0, 0, 0, 0.45);
+      }
+      .modal-cartoon-stage {
+        height: 108px;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+      }
+      .modal-title {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+      .quiz-question {
+        font-size: 0.86rem;
+        padding: 9px 11px;
+        margin-bottom: 8px;
+        line-height: 1.42;
+      }
+      .option-btn {
+        padding: 9px 10px;
+        font-size: 0.83rem;
+        border-radius: 12px;
+        line-height: 1.32;
+      }
+      .celebration-card-3d {
+        width: min(90vw, 330px);
+        padding: 14px;
+      }
+      .celeb-chibi-wrap {
+        height: 132px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .global-top-nav {
+        justify-content: center;
+      }
+      .top-nav-pill-btn {
+        font-size: 0.68rem;
+        padding: 4px 7px;
+      }
+      .lang-pill-btn {
+        font-size: 0.66rem;
+        padding: 3px 6px;
+      }
+      .char-select-grid,
+      .difficulty-buttons {
+        grid-template-columns: 1fr;
+      }
+      .cell-name {
+        font-size: 0.6rem;
+      }
+      .cell-info {
+        font-size: 0.49rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2732,7 +3205,7 @@
         </button>
       </div>
       <div class="global-lang-bar" id="global-lang-bar">
-        <span class="lang-bar-label">🌐 언어 / Ngôn ngữ:</span>
+        <span class="lang-bar-label" id="ui-lang-bar-label">🌐 언어:</span>
         <button type="button" class="lang-pill-btn" data-lang="vi" onclick="setLanguage('vi')">🇻🇳 Tiếng Việt</button>
         <button type="button" class="lang-pill-btn active-bi" data-lang="bi" onclick="setLanguage('bi')">🇰🇷+🇻🇳 Song Ngữ</button>
         <button type="button" class="lang-pill-btn" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 한국어</button>
@@ -2837,7 +3310,7 @@
           <!-- 접이식 상세 설정 & 규칙 서랍 (Nhân vật, Độ khó, Kỷ lục & Luật chơi gọn trong 1 nút) -->
           <details class="settings-drawer">
             <summary id="ui-drawer-summary">
-              <span>⚙️ Tùy chỉnh Nhân Vật · Độ Khó · Xem Luật Chơi (캐릭터·난이도·규칙 열기)</span>
+              <span id="ui-drawer-title-text">⚙️ 캐릭터 · 난이도 · 게임 규칙 열기</span>
               <span>▼</span>
             </summary>
 
@@ -2904,15 +3377,15 @@
           <span id="top-bar-mode-label">한국 항구 퀴즈 마블 · 4인 온라인 & 3D 건설</span>
         </div>
         <div class="cam-btn-group">
-          <button type="button" class="view-toggle-btn" style="background:#fef08a;border-color:#b45309;color:#78350f;" onclick="goBackToHome()" title="홈 화면(모드·방 선택)으로 돌아갑니다 / Quay trở lại Trang Chủ">
+          <button type="button" class="view-toggle-btn" id="ingame-home-btn-el" style="background:#fef08a;border-color:#b45309;color:#78350f;" onclick="goBackToHome()" title="홈 화면으로 이동">
             <span>🏠</span>
-            <span id="ui-ingame-home-btn">Trang Chủ</span>
+            <span id="ui-ingame-home-btn">홈으로</span>
           </button>
-          <button type="button" class="view-toggle-btn" style="background:#e0f2fe;border-color:#1e3a8a;color:#1e3a8a;" onclick="openSettingsModal()" title="게임 설정 및 메뉴 열기 / Mở Cài Đặt">
+          <button type="button" class="view-toggle-btn" id="ingame-settings-btn-el" style="background:#e0f2fe;border-color:#1e3a8a;color:#1e3a8a;" onclick="openSettingsModal()" title="게임 설정 열기">
             <span>⚙️</span>
-            <span id="ui-ingame-settings-btn">Cài Đặt</span>
+            <span id="ui-ingame-settings-btn">설정</span>
           </button>
-          <button type="button" class="view-toggle-btn" style="background:#dcfce7;border-color:#059669;color:#065f46;" onclick="copyInviteLink(true)" title="친구 초대 링크를 복사합니다!">
+          <button type="button" class="view-toggle-btn" id="ingame-invite-btn-el" style="background:#dcfce7;border-color:#059669;color:#065f46;" onclick="copyInviteLink(true)" title="친구 초대 링크 복사">
             <img src="assets/chibi-icons/users-online.svg" style="width:18px;height:18px;" alt="" />
             <span id="ui-ingame-invite-btn">🔗 친구 초대</span>
           </button>
@@ -2980,7 +3453,7 @@
             </div>
 
             <!-- 위에서 떨어져 잔디밭에서 통통 튀는 진짜 6면체 3D 물리 주사위 (클릭해도 주사위 굴림!) -->
-            <div class="dice-drop-stage" id="dice-drop-stage" onclick="rollDice()" title="주사위를 클릭하여 굴리기 / Bấm vào xúc xắc để tung!">
+            <div class="dice-drop-stage" id="dice-drop-stage" onclick="rollDice()" title="주사위를 클릭하여 굴리기">
               <div class="dice-floor-shadow" id="dice-floor-shadow"></div>
               <div class="dice-impact-ring" id="dice-impact-ring"></div>
               <div class="dice-result-callout" id="dice-result-callout">🎲 1칸 전진!</div>
@@ -3192,7 +3665,7 @@
           <span>⚙️</span>
           <span id="ui-settings-modal-title">Cài Đặt & Trang Chủ · 게임 설정</span>
         </div>
-        <button type="button" class="settings-close-x" onclick="closeSettingsModal()" title="Đóng / 닫기">✕</button>
+        <button type="button" class="settings-close-x" id="settings-close-x-btn" onclick="closeSettingsModal()" title="닫기">✕</button>
       </div>
 
       <div class="settings-group-box">
@@ -3785,25 +4258,39 @@
 
     /* =========================================================================
        한국어(KO) · 베트남어(VI) · 한/베 병기(BI) 다국어 헬퍼 엔진
+       - KO 모드 선택 시 베트남어가 단 한 글자도 섞이지 않는 100% 순수 한국어 표시 보장!
        ========================================================================= */
+    let roomStatusKind = 'connecting';
+
     function L(ko, vi) {
       if (state.lang === 'ko') return ko;
       if (state.lang === 'vi') return vi;
-      return `${ko} (${vi})`;
+      return `${ko} · ${vi}`;
+    }
+    function LStack(ko, vi) {
+      if (state.lang === 'ko') return ko;
+      if (state.lang === 'vi') return vi;
+      return `<span class="bi-stack"><span>${ko}</span><span class="bi-sub">${vi}</span></span>`;
     }
     function L2(ko, vi) {
       return state.lang === 'ko' ? ko : vi;
     }
+    function L3(ko, vi, bi) {
+      if (state.lang === 'ko') return ko;
+      if (state.lang === 'vi') return vi;
+      return bi;
+    }
     function LBlock(ko, vi) {
       if (state.lang === 'ko') return ko;
       if (state.lang === 'vi') return vi;
-      return `<div>${ko}</div><div style="font-size:0.86em;color:#0369a1;margin-top:4px;font-weight:800;">🇻🇳 ${vi}</div>`;
+      return `<div>${ko}</div><div style="font-size:0.86em;color:#0369a1;margin-top:4px;font-weight:700;">🇻🇳 ${vi}</div>`;
     }
     function cName(cell) {
       if (!cell) return '';
       if (state.lang === 'ko') return cell.name;
-      if (state.lang === 'vi') return cell.type === 'port' ? `${cell.nameVi} (${cell.name})` : cell.nameVi;
-      return `${cell.name} · ${cell.nameVi}`;
+      if (state.lang === 'vi') return cell.nameVi;
+      const shortVi = (cell.nameVi || '').replace(/^Cảng\s+/i, '');
+      return `${cell.name} · ${shortVi}`;
     }
     function cSub(cell) {
       if (!cell) return '';
@@ -3820,29 +4307,152 @@
       return `${p.name} (${p.nameVi || p.name})`;
     }
 
-    function setLanguage(lang) {
+    function setRoomStatus(kind) {
+      roomStatusKind = kind || roomStatusKind;
+      refreshRoomStatusPill();
+    }
+
+    function refreshRoomStatusPill() {
+      const pill = document.getElementById('online-status-pill');
+      if (!pill) return;
+      const code = state.roomCode || '7788';
+      const seatNum = (state.myPlayerIdx ?? 0) + 1;
+      const peerCnt = Object.keys(roomPeersMap || {}).length + 1;
+
+      if (roomStatusKind === 'host_open') {
+        pill.innerHTML = L3(
+          `🟢 온라인 방장 <strong>#${code}</strong> 개설 완료! 친구에게 초대 링크·QR을 보내세요`,
+          `🟢 Đã mở Phòng <strong>#${code}</strong> (Chủ phòng P1)! Gửi Link/QR cho bạn bè vào P2`,
+          `🟢 방 <strong>#${code}</strong> 개설됨 · Đã mở Phòng #${code} (Gửi Link/QR mời bạn)`
+        );
+      } else if (roomStatusKind === 'guest_joined') {
+        pill.innerHTML = L3(
+          `🟢 온라인 방 <strong>#${code}</strong> 참가 완료! (내 좌석: P${seatNum})`,
+          `🟢 Đã vào Phòng <strong>#${code}</strong> cùng bạn bè! (Ghế P${seatNum})`,
+          `🟢 방 <strong>#${code}</strong> 참가 완료 (P${seatNum}) · Đã vào Phòng #${code}`
+        );
+      } else if (roomStatusKind === 'assigned') {
+        pill.innerHTML = L3(
+          `🟢 방 <strong>#${code}</strong> 접속 완료! 내 좌석: <strong>P${seatNum}</strong>`,
+          `🟢 Đã kết nối Phòng <strong>#${code}</strong>! Ghế của bạn: <strong>P${seatNum}</strong>`,
+          `🟢 방 <strong>#${code}</strong> 연결됨 (P${seatNum}) · Đã kết nối ghế P${seatNum}`
+        );
+      } else if (roomStatusKind === 'friend_joined') {
+        pill.innerHTML = L3(
+          `🎉 친구 접속 완료! (${peerCnt}명) · 잠시 후 자동으로 게임을 시작합니다!`,
+          `🎉 Bạn bè đã vào phòng! (${peerCnt} máy) · Tự động vào bàn cờ ngay!`,
+          `🎉 친구 접속 완료 (${peerCnt}명) · Bạn bè đã vào phòng!`
+        );
+      } else if (roomStatusKind === 'copied') {
+        pill.innerHTML = L3(
+          `✨ 초대 링크 복사 완료! 친구에게 전달하거나 QR 코드를 스캔하세요 (#${code})`,
+          `✨ Đã sao chép link mời! Gửi cho bạn bè hoặc quét mã QR (#${code})`,
+          `✨ 링크 복사 완료 (#${code}) · Đã copy link mời & QR!`
+        );
+      } else {
+        pill.innerHTML = L3(
+          `🟡 온라인 방 <strong>#${code}</strong> 연결 준비 중...`,
+          `🟡 Đang kết nối Phòng Online <strong>#${code}</strong>...`,
+          `🟡 온라인 방 <strong>#${code}</strong> 연결 중 · Đang kết nối...`
+        );
+      }
+    }
+
+    function refreshBoardHeaderAndTurnUI() {
+      const topLabel = document.getElementById('top-bar-mode-label');
+      if (topLabel) {
+        topLabel.textContent = state.gameMode === 'online4p'
+          ? (state.maxPlayers === 2
+              ? (state.local2PMode
+                  ? L3(`한국 항구 퀴즈 마블 · 📱 2인 1기기 대결`, `Cờ Tỷ Phú Cảng Biển · 📱 2 Người 1 Máy`, `한국 항구 마블 · 📱 2 Người 1 Máy`)
+                  : L3(`한국 항구 퀴즈 마블 · ⚔️ 1:1 온라인 방 #${state.roomCode}`, `Cờ Tỷ Phú Cảng Biển · ⚔️ Phòng 1v1 #${state.roomCode}`, `한국 항구 마블 · ⚔️ Phòng 1v1 #${state.roomCode}`))
+              : L3(`한국 항구 퀴즈 마블 · 🌐 4인 온라인 방 #${state.roomCode}`, `Cờ Tỷ Phú Cảng Biển · 🌐 Phòng 4 Người #${state.roomCode}`, `한국 항구 마블 · 🌐 Phòng 4P #${state.roomCode}`))
+          : L3(`한국 항구 퀴즈 마블 · ⚓ 1인 싱글 모드`, `Cờ Tỷ Phú Cảng Biển · ⚓ Chế Độ 1 Người`, `한국 항구 마블 · ⚓ 1 Người`);
+      }
+
+      if (document.getElementById('game-screen')?.classList.contains('active')) {
+        if (state.gameMode === 'online4p') {
+          prepareActivePlayerTurn();
+        } else if (!state.isMoving) {
+          document.getElementById('my-turn-ribbon').textContent = L3('내 차례!', 'Lượt của bạn!', 'My Turn!');
+          setTopBanner(L3(
+            `[${state.turn} / ${MAX_TURNS}턴] 주사위를 굴려 항해를 이어가세요!`,
+            `[Lượt ${state.turn}/${MAX_TURNS}] Hãy bấm Tung Xúc Xắc để di chuyển!`,
+            `[${state.turn}/${MAX_TURNS}턴] 주사위를 굴리세요 · Hãy tung xúc xắc!`
+          ));
+        }
+      }
+
+      const wrongBtnLbl = document.getElementById('wrong-note-btn-label');
+      if (wrongBtnLbl) {
+        wrongBtnLbl.textContent = L3(
+          `오답 노트 보기 (${state.wrongNotes.length})`,
+          `Xem Sổ Tay Câu Sai (${state.wrongNotes.length})`,
+          `오답 노트 · Câu sai (${state.wrongNotes.length})`
+        );
+      }
+      const wrongBox = document.getElementById('wrong-note-box');
+      if (wrongBox && wrongBox.innerHTML.trim() !== '') {
+        const wasShown = wrongBox.classList.contains('show');
+        renderWrongNotes();
+        if (wasShown) wrongBox.classList.add('show');
+      }
+    }
+
+    function setLanguage(lang, isInitial = false) {
       state.lang = ['vi', 'bi', 'ko'].includes(lang) ? lang : 'bi';
+      document.documentElement.setAttribute('data-lang', state.lang);
+      document.documentElement.lang = state.lang === 'vi' ? 'vi' : 'ko';
+      try { localStorage.setItem('portMarbleLang', state.lang); } catch (e) {}
+
       document.querySelectorAll('.lang-pill-btn').forEach(btn => {
         const bLang = btn.getAttribute('data-lang');
         btn.classList.remove('active', 'active-ko', 'active-bi');
+        if (bLang === 'vi') {
+          btn.textContent = state.lang === 'ko' ? '🇻🇳 베트남어' : '🇻🇳 Tiếng Việt';
+        } else if (bLang === 'bi') {
+          btn.textContent = state.lang === 'ko' ? '🇰🇷+🇻🇳 한·베' : '🇰🇷+🇻🇳 Song Ngữ';
+        } else if (bLang === 'ko') {
+          btn.textContent = '🇰🇷 한국어';
+        }
         if (bLang === state.lang) {
           if (state.lang === 'vi') btn.classList.add('active');
           else if (state.lang === 'ko') btn.classList.add('active-ko');
           else btn.classList.add('active-bi');
         }
       });
+
       applyLanguageUI();
+      syncCharacterSprites();
       buildBoardDOM();
       updateBoardUI();
       updateBestRecordUI();
       renderOnlineLobbySlots();
+      refreshRoomStatusPill();
+      refreshBoardHeaderAndTurnUI();
+
+      // 언어 전환 시 이전 언어 로그가 섞이지 않도록 깔끔히 안내 로그로 갱신
+      if (!isInitial) {
+        const logBox = document.getElementById('event-log');
+        if (logBox && logBox.children.length > 0) {
+          logBox.innerHTML = '';
+          addLog(
+            L3(
+              '언어 설정이 [한국어]로 전환되었습니다.',
+              'Đã chuyển ngôn ngữ hiển thị sang [Tiếng Việt].',
+              '언어 설정이 [한·베 병기]로 전환되었습니다 (Đã chuyển sang Song Ngữ).'
+            ),
+            'compass.svg'
+          );
+        }
+      }
 
       // 퀴즈 모달이 열려 있으면 즉시 선택한 언어로 문제를 다시 렌더링!
       const modal = document.getElementById('quiz-modal');
       if (modal && modal.classList.contains('show') && state.activeQuizContext) {
         refreshOpenQuizModalLanguage();
       }
-      playTone('step');
+      if (!isInitial) playTone('step');
     }
 
     function applyLanguageUI() {
@@ -3850,130 +4460,171 @@
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
       };
-      setEl('ui-hero-ribbon', L('3D 치비 캐릭터 & 카와이 아일랜드 에디션', 'Phiên bản Đảo Chibi 3D & Online 4 Người'));
-      setEl('ui-main-title', L('한국 항구 퀴즈 마블', 'Cờ Tỷ Phú Cảng Biển Hàn Quốc'));
-      setEl('ui-main-subtitle', L2(
-        '3D 주사위를 광장에 던져 귀여운 치비 캐릭터와 함께 8대 무역항을 인수하세요!',
-        'Tung xúc xắc 3D vào quảng trường, trả lời Quiz và xây dựng 8 thương cảng Hàn Quốc cùng nhân vật Chibi!'
+      const setAttr = (id, attr, val) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, val);
+      };
+
+      setEl('ui-lang-bar-label', L3('🌐 언어:', '🌐 Ngôn ngữ:', '🌐 언어:'));
+      setEl('ui-drawer-title-text', L3(
+        '⚙️ 캐릭터 · 난이도 · 게임 규칙 열기',
+        '⚙️ Tùy chỉnh Nhân Vật · Độ Khó · Xem Luật Chơi',
+        '⚙️ 캐릭터·난이도·규칙 · Tùy chỉnh & Luật chơi'
       ));
-      setEl('ui-best-record-label', L('최고 자산 기록:', 'Kỷ lục tài sản:'));
-      setEl('ui-rules-heading', L('치비 선장님의 항해 규칙 안내', 'Luật Chơi Cờ Tỷ Phú Cảng Biển'));
+      setAttr('player-nick-input', 'placeholder', L3('닉네임 입력', 'Nhập tên', '닉네임 / Tên'));
+      setAttr('ingame-home-btn-el', 'title', L3('홈 화면으로 돌아가기', 'Quay trở lại Trang Chủ', '홈으로 / Trang Chủ'));
+      setAttr('ingame-settings-btn-el', 'title', L3('게임 설정 열기', 'Mở bảng Cài Đặt', '설정 / Cài Đặt'));
+      setAttr('ingame-invite-btn-el', 'title', L3('친구 초대 링크 복사', 'Sao chép link mời bạn bè', '초대 링크 / Link mời'));
+      setAttr('dice-drop-stage', 'title', L3('클릭하여 주사위 굴리기', 'Bấm vào xúc xắc để tung!', '주사위 굴리기 / Tung xúc xắc'));
+      setAttr('sell-asset-btn', 'title', L3('보유 항구를 80% 가격으로 매각합니다', 'Bán cảng đang sở hữu thu hồi 80% vốn', '항구 매각 / Bán cảng'));
+      setAttr('settings-close-x-btn', 'title', L3('닫기', 'Đóng', '닫기 / Đóng'));
+      document.title = L3(
+        '한국 항구 퀴즈 마블 - 3D 치비 보드게임',
+        'Cờ Tỷ Phú Cảng Biển Hàn Quốc - 3D Chibi',
+        '한국 항구 퀴즈 마블 · Cờ Tỷ Phú Cảng Biển Hàn Quốc'
+      );
+
+      setEl('ui-hero-ribbon', L3(
+        '3D 치비 캐릭터 & 대한민국 8대 무역항 에디션',
+        'Phiên bản Đảo Chibi 3D & Online 4 Người',
+        '3D 치비 아일랜드 · Đảo Chibi 3D Online'
+      ));
+      setEl('ui-main-title', LStack('한국 항구 퀴즈 마블', 'Cờ Tỷ Phú Cảng Biển Hàn Quốc'));
+      setEl('ui-main-subtitle', L3(
+        '3D 주사위를 굴려 귀여운 치비 캐릭터와 함께 대한민국 8대 무역항을 인수하세요!',
+        'Tung xúc xắc 3D, trả lời Quiz và xây dựng 8 thương cảng Hàn Quốc cùng nhân vật Chibi!',
+        '3D 주사위로 8대 무역항을 건설하세요! · Tung xúc xắc 3D xây dựng 8 thương cảng!'
+      ));
+      setEl('ui-best-record-label', L3('최고 자산 기록:', 'Kỷ lục tài sản:', '최고 기록 · Kỷ lục:'));
+      setEl('ui-rules-heading', L3('치비 선장님의 항해 규칙 안내', 'Luật Chơi Cờ Tỷ Phú Cảng Biển', '항해 규칙 · Luật Chơi'));
 
       const rulesUl = document.getElementById('ui-rules-list');
       if (rulesUl) {
         if (state.lang === 'ko') {
           rulesUl.innerHTML = `
-            <li><strong>총 15턴</strong> 동안 3D 입체 주사위(1~6)를 중앙 광장에 굴려 치비 캐릭터가 보드 위를 점프 이동합니다.</li>
+            <li><strong>총 15턴</strong> 동안 3D 입체 주사위(1~6)를 중앙 광장에 굴려 치비 캐릭터가 보드 위를 이동합니다.</li>
             <li>매 턴 이동 시 보유한 항구의 <strong>턴 수익이 자동 입금</strong>되며, 출발지 통과·도착 시 <strong>지원금 +200만 원</strong>을 받습니다.</li>
-            <li>항구 칸에 도착하면 <strong>순수 한국어 무역·항구 상식 4지선다 퀴즈</strong>가 열립니다!</li>
-            <li><strong>정답 시:</strong> 상금 <strong>+100만 원</strong> 지급 + 빈 항구 <strong>인수(x1)</strong> 또는 내 항구 <strong>2배 랜드마크 업그레이드(x2)</strong>!</li>
+            <li>항구 칸에 도착하면 <strong>대한민국 무역·항구 상식 4지선다 퀴즈</strong>가 열립니다!</li>
+            <li><strong>정답 시:</strong> 상금 <strong>+100만 원</strong> 지급 + 빈 항구 <strong>인수(Lv.1)</strong> 또는 내 항구 <strong>최대 Lv.4 랜드마크 증축</strong>!</li>
             <li><strong>오답 시:</strong> 벌금 <strong>-50만 원</strong>이 차감되며, 틀린 문제는 <strong>오답 노트</strong>에 저장됩니다.</li>
           `;
         } else if (state.lang === 'vi') {
           rulesUl.innerHTML = `
-            <li>Trong <strong>15 lượt (Turn)</strong>, tung xúc xắc 3D (1~6) rơi xuống công viên để nhân vật Chibi nhảy trên bàn cờ.</li>
-            <li>Mỗi lượt di chuyển sẽ <strong>tự động cộng lợi nhuận cảng</strong> sở hữu; đi qua/đến Ô Xuất Phát nhận <strong>+200만 원 (200 Tr)</strong>.</li>
+            <li>Trong <strong>15 lượt</strong>, tung xúc xắc 3D (1~6) xuống quảng trường để nhân vật Chibi di chuyển quanh 12 ô đảo.</li>
+            <li>Mỗi lượt di chuyển sẽ <strong>tự động cộng lợi nhuận cảng</strong> sở hữu; đi qua/đến Ô Xuất Phát nhận <strong>+200 Tr</strong>.</li>
             <li>Khi dừng tại ô Cảng, <strong>Câu hỏi trắc nghiệm 4 đáp án về Cảng & Thương mại Hàn Quốc</strong> sẽ mở ra!</li>
-            <li><strong>Trả lời ĐÚNG:</strong> Thưởng <strong>+100만 원</strong> + được <strong>Mua cảng xây nhà 3D (x1)</strong> hoặc <strong>Nâng cấp Landmark 2X (x2)</strong>!</li>
-            <li><strong>Trả lời SAI:</strong> Phạt <strong>-50만 원</strong> và câu hỏi sẽ được lưu vào <strong>Sổ tay câu sai</strong> cuối trận.</li>
+            <li><strong>Trả lời ĐÚNG:</strong> Thưởng <strong>+100 Tr</strong> + được <strong>Mua cảng xây nhà 3D (Lv.1)</strong> hoặc <strong>Nâng cấp tối đa Lv.4 MAX</strong>!</li>
+            <li><strong>Trả lời SAI:</strong> Phạt <strong>-50 Tr</strong> và câu hỏi được lưu vào <strong>Sổ tay câu sai</strong> cuối trận.</li>
           `;
         } else {
           rulesUl.innerHTML = `
             <li><strong>총 15턴 (15 Lượt):</strong> 3D 주사위(1~6)를 굴려 치비 캐릭터가 이동합니다 (Tung xúc xắc 3D di chuyển quanh 12 ô đảo).</li>
-            <li><strong>턴 수익 & 출발지 (+200만):</strong> 매 턴 보유 항구 수익 자동 입금 & 출발지 통과 시 +200만 원 (Nhận lợi nhuận cảng mỗi lượt & +200Tr khi qua Xuất phát).</li>
-            <li><strong>항구 퀴즈 (Quiz Cảng Biển):</strong> 항구 도착 시 한·베 4지선다 퀴즈 오픈! (Mở câu hỏi 4 lựa chọn Song Ngữ Hàn - Việt).</li>
-            <li><strong>정답 (Đúng +100만):</strong> 빈 항구 <strong>3D 빌딩 건설(x1)</strong> 또는 <strong>2배 랜드마크 업그레이드(x2)</strong>! (Xây nhà 3D x1 hoặc Nâng cấp Landmark x2).</li>
+            <li><strong>턴 수익 & 출발지 (+200만):</strong> 매 턴 보유 항구 수익 자동 입금 & 출발지 통과 시 +200만 원 (Nhận lợi nhuận cảng & +200Tr qua Xuất phát).</li>
+            <li><strong>항구 퀴즈 (Quiz Cảng Biển):</strong> 항구 도착 시 한·베 4지선다 퀴즈 오픈! (Câu hỏi 4 lựa chọn Song Ngữ Hàn - Việt).</li>
+            <li><strong>정답 (Đúng +100만):</strong> <strong>3D 건물 건설(Lv.1 → Lv.4 MAX)</strong> 가능! (Xây & nâng cấp tháp cảng 3D 4 cấp).</li>
             <li><strong>오답 (Sai -50만):</strong> 벌금 -50만 원 차감 및 오답 노트 기록 (Phạt -50Tr & lưu vào Sổ tay câu sai).</li>
           `;
         }
       }
 
-      setEl('ui-mode-label', L('게임 플레이 모드 선택', 'Chọn Chế Độ & Số Người Chơi'));
-      setEl('ui-mode-2p-text', L('⚔️ 2인 대결 (1 vs 1)', '⚔️ 2 Người (1 vs 1)'));
-      setEl('ui-mode-4p-text', L('🌐 4인 멀티 (P1~P4)', '🌐 4 Người (P1~P4)'));
-      setEl('ui-mode-1p-text', L('⚓ 1인 싱글', '⚓ 1 Người (Đơn)'));
-      setEl('subbtn-2p-online', L2('🌐 2대 기기 온라인 대결 (링크/QR로 친구와 1:1)', '🌐 2 Máy Online (Gửi Link/QR đấu 1v1 với bạn)'));
-      setEl('subbtn-2p-local', L2('📱 1대 기기 2인 대결 (한 화면에서 P1·P2 번갈아 하기)', '📱 2 Người 1 Máy (Chơi chung 2 người trên 1 màn hình)'));
-      setEl('ui-nick-label', L2('내 이름:', 'Tên bạn:'));
-      setEl('ui-room-code-label', L2('방 코드:', 'Mã phòng:'));
-      setEl('ui-room-join-btn', L2('방 접속·동기화', 'Vào phòng'));
-      setEl('ui-room-new-btn', L2('🎲 새 방', '🎲 Tạo phòng mới'));
-      setEl('ui-room-copy-btn', L2('🔗 초대 링크 & QR', '🔗 Link Mời & QR'));
-      setEl('ui-ingame-invite-btn', L2('🔗 친구 초대', '🔗 Mời Bạn Bè'));
-      setEl('ui-invite-panel-title', L(
+      setEl('ui-mode-label', L3('게임 플레이 모드 선택', 'Chọn Chế Độ & Số Người Chơi', '플레이 모드 · Chế Độ Chơi'));
+      setEl('ui-mode-2p-text', LStack('⚔️ 2인 대결 (1 vs 1)', '2 Người (1 vs 1)'));
+      setEl('ui-mode-4p-text', LStack('🌐 4인 멀티 (P1~P4)', '4 Người (P1~P4)'));
+      setEl('ui-mode-1p-text', LStack('⚓ 1인 싱글', '1 Người (Đơn)'));
+      setEl('subbtn-2p-online', L3(
+        '🌐 2대 기기 온라인 대결 (링크·QR 초대)',
+        '🌐 2 Máy Online (Gửi Link/QR đấu 1v1)',
+        '🌐 2대 온라인 · 2 Máy Online (Link/QR)'
+      ));
+      setEl('subbtn-2p-local', L3(
+        '📱 1대 기기 2인 대결 (한 화면 교대 플레이)',
+        '📱 2 Người 1 Máy (Chung 1 màn hình)',
+        '📱 1대 기기 2인 · 2 Người 1 Máy'
+      ));
+      setEl('ui-nick-label', L3('내 이름:', 'Tên bạn:', '이름/Tên:'));
+      setEl('ui-room-code-label', L3('방 코드:', 'Mã phòng:', '방/Phòng:'));
+      setEl('ui-room-join-btn', L3('방 접속', 'Vào phòng', '접속 · Vào'));
+      setEl('ui-room-new-btn', L3('🎲 새 방', '🎲 Phòng mới', '🎲 새 방 · Mới'));
+      setEl('ui-room-copy-btn', L3('🔗 초대 링크 & QR 코드', '🔗 Link Mời & Mã QR', '🔗 초대 링크 · Link Mời & QR'));
+      setEl('ui-ingame-invite-btn', L3('친구 초대', 'Mời Bạn', '초대 · Mời'));
+      setEl('ui-invite-panel-title', L3(
         '🎉 친구 초대 링크가 복사되었습니다!',
-        '🎉 Đã copy Link Mời Bạn Bè!'
+        '🎉 Đã sao chép Link Mời Bạn Bè!',
+        '🎉 초대 링크 복사 완료! · Đã copy Link Mời!'
       ));
-      setEl('ui-invite-panel-desc', L2(
-        '아래 링크를 카톡/Zalo/메신저로 친구에게 보내거나, 휴대폰으로 우측 <strong>QR 코드</strong>를 스캔하면 이 방으로 즉시 들어옵니다!',
-        'Gửi link bên dưới qua Zalo/Messenger cho bạn bè, hoặc quét <strong>Mã QR</strong> bên phải bằng điện thoại để vào thẳng phòng này!'
+      setEl('ui-invite-panel-desc', L3(
+        '아래 링크를 카카오톡·메신저로 친구에게 보내거나, 휴대폰 카메라로 우측 <strong>QR 코드</strong>를 스캔하면 같은 방으로 즉시 입장합니다!',
+        'Gửi link bên dưới qua Zalo/Messenger cho bạn bè, hoặc quét <strong>Mã QR</strong> bên phải bằng điện thoại để vào thẳng phòng này!',
+        '친구에게 링크를 보내거나 QR을 스캔하세요! · Gửi link hoặc quét mã QR để vào phòng!'
       ));
-      setEl('ui-copy-again-btn', L2('복사', 'Copy'));
+      setEl('ui-copy-again-btn', L3('복사', 'Sao chép', '복사 · Copy'));
       setEl('ui-lobby-hint', state.maxPlayers === 2
-        ? L2(
-            '💡 <strong>2인 대결 (1 vs 1):</strong> 친구가 링크/QR로 들어오면 <strong>P1 vs P2 단둘이</strong> 대결합니다! 한 기기에서 둘이 번갈아 하려면 위에서 <strong>📱 1대 기기 2인 대결</strong>을 누르세요.',
-            '💡 <strong>Chế độ 2 Người (1 vs 1):</strong> Chỉ có đúng <strong>2 người (P1 đấu P2)</strong> trên bàn cờ! Gửi <strong>🔗 Link Mời & QR</strong> cho 1 người bạn vào ghế P2, hoặc bấm <strong>📱 2 Người 1 Máy</strong> nếu 2 bạn ngồi chung 1 máy!'
+        ? L3(
+            '💡 <strong>2인 대결 (1 vs 1):</strong> 친구가 링크·QR로 입장하면 <strong>P1 vs P2 단둘이</strong> 대결합니다! 한 기기에서 둘이 함께 하려면 <strong>📱 1대 기기 2인 대결</strong>을 선택하세요.',
+            '💡 <strong>Chế độ 2 Người (1 vs 1):</strong> Gửi <strong>🔗 Link Mời & QR</strong> để bạn bè vào ghế P2, hoặc chọn <strong>📱 2 Người 1 Máy</strong> nếu chơi chung trên 1 thiết bị!',
+            '💡 <strong>1 vs 1 대결:</strong> 링크/QR로 친구 초대(P2) 또는 <strong>📱 2 Người 1 Máy</strong> 선택!'
           )
-        : L2(
-            '💡 친구에게 <strong>🔗 초대 링크 & QR</strong>을 보내면 클릭 한 번에 바로 입장하며, 빈자리는 <strong>스마트 치비 AI</strong>가 자동으로 채워줍니다!',
-            '💡 Bấm <strong>🔗 Link Mời & QR</strong> gửi cho bạn bè để vào phòng ngay lập tức; các ghế trống sẽ có <strong>Chibi AI thông minh</strong> tự động chơi cùng!'
+        : L3(
+            '💡 친구에게 <strong>🔗 초대 링크 & QR</strong>을 보내면 바로 입장하며, 빈자리는 <strong>스마트 치비 AI</strong>가 함께 플레이합니다!',
+            '💡 Gửi <strong>🔗 Link Mời & QR</strong> cho bạn bè vào phòng ngay; các ghế trống sẽ có <strong>Chibi AI thông minh</strong> chơi cùng!',
+            '💡 <strong>4인 멀티:</strong> 링크/QR로 친구 초대 (빈자리는 스마트 AI 자동 참가)!'
           ));
 
-      setEl('ui-char-select-label', L('내 대표 치비 캐릭터 선택', 'Chọn Nhân Vật Chibi Của Bạn'));
-      setEl('ui-char-boy-name', L('캡틴 레오', 'Thuyền trưởng Leo'));
-      setEl('ui-char-boy-desc', L('황금 해운 제독 (P1)', 'Đô đốc Hàng hải Vàng (P1)'));
-      setEl('ui-char-girl-name', L('항해사 유나', 'Hoa tiêu Yuna'));
-      setEl('ui-char-girl-desc', L('글로벌 무역 여왕 (P2)', 'Nữ hoàng Thương mại (P2)'));
+      setEl('ui-char-select-label', L3('내 대표 치비 캐릭터 선택', 'Chọn Nhân Vật Chibi Của Bạn', '대표 캐릭터 · Nhân Vật'));
+      setEl('ui-char-boy-name', L3('캡틴 레오', 'Thuyền trưởng Leo', '캡틴 레오 · Leo'));
+      setEl('ui-char-boy-desc', L3('황금 해운 제독 (P1)', 'Đô đốc Hàng hải Vàng (P1)', '해운 제독 (P1)'));
+      setEl('ui-char-girl-name', L3('항해사 유나', 'Hoa tiêu Yuna', '항해사 유나 · Yuna'));
+      setEl('ui-char-girl-desc', L3('글로벌 무역 여왕 (P2)', 'Nữ hoàng Thương mại (P2)', '무역 여왕 (P2)'));
 
-      setEl('ui-diff-label', L('난이도 선택 (시작 자금 설정)', 'Chọn Độ Khó (Vốn Khởi Đầu)'));
-      setEl('ui-diff-easy-title', L('쉬움 모드', 'Chế độ Dễ'));
-      setEl('ui-diff-easy-desc', L('시작 자금 1,500만 원', 'Vốn đầu: 1,500만 원 (1,500 Tr)'));
-      setEl('ui-diff-hard-title', L('어려움 모드', 'Chế độ Khó'));
-      setEl('ui-diff-hard-desc', L('시작 자금 1,000만 원', 'Vốn đầu: 1,000만 원 (1,000 Tr)'));
+      setEl('ui-diff-label', L3('난이도 선택 (시작 자금 설정)', 'Chọn Độ Khó (Vốn Khởi Đầu)', '난이도 · Độ Khó'));
+      setEl('ui-diff-easy-title', L3('쉬움 모드', 'Chế độ Dễ', '쉬움 · Dễ'));
+      setEl('ui-diff-easy-desc', L3('시작 자금 1,500만 원', 'Vốn khởi đầu: 1.500 Tr', '1,500만 원 · 1.500 Tr'));
+      setEl('ui-diff-hard-title', L3('어려움 모드', 'Chế độ Khó', '어려움 · Khó'));
+      setEl('ui-diff-hard-desc', L3('시작 자금 1,000만 원', 'Vốn khởi đầu: 1.000 Tr', '1,000만 원 · 1.000 Tr'));
 
       setEl('start-main-btn-text', state.gameMode === 'solo1p'
-        ? L('1인 싱글 치비 마블 출항 시작!', 'Bắt Đầu Chơi Đơn 1 Người!')
+        ? LStack('⚓ 1인 싱글 마블 출항 시작!', 'Bắt Đầu Chơi Đơn 1 Người!')
         : (state.maxPlayers === 2
-            ? L('⚔️ 2인 대결 (P1 vs P2) 출항 시작!', '⚔️ Bắt Đầu Trận 2 Người (P1 vs P2)!')
-            : L('🌐 4인 온라인 치비 마블 출항 시작!', '🌐 Bắt Đầu Trận Online 4 Người!')));
+            ? LStack('⚔️ 2인 대결 (P1 vs P2) 출항 시작!', 'Bắt Đầu Trận 2 Người (P1 vs P2)!')
+            : LStack('🌐 4인 온라인 마블 출항 시작!', 'Bắt Đầu Trận Online 4 Người!')));
 
-      setEl('ui-demo-build-btn', L('3D 건설·업그레이드 이펙트!', 'Test Hiệu Ứng Xây 3D!'));
-      setEl('cam-btn-3d', L2('초선명 3D 블록', 'Khối 3D Nổi'));
-      setEl('cam-btn-iso', L2('3D 테이블 기울기', 'Góc Nghiêng 3D'));
-      setEl('cam-btn-flat', L2('2D 평면', 'Phẳng 2D'));
+      setEl('ui-demo-build-btn', L3('3D 증축 시연', 'Test Xây 3D', '3D 건설 · Test 3D'));
+      setEl('cam-btn-3d', L3('3D 블록', 'Khối 3D', '3D 블록'));
+      setEl('cam-btn-iso', L3('기울기 뷰', 'Nghiêng 3D', '3D 기울기'));
+      setEl('cam-btn-flat', L3('2D 평면', 'Phẳng 2D', '2D 평면'));
 
-      setEl('ui-roll-btn-main', L2('주사위 굴리기', 'Tung Xúc Xắc'));
-      setEl('ui-roll-btn-sub', L2('Dice Rolling', '주사위 굴리기 · Roll'));
-      setEl('ui-sell-btn-main', L2('항구 매각', 'Bán Cảng (80%)'));
-      setEl('ui-sell-btn-sub', L2('Sell Asset', '항구 매각 · Sell'));
+      setEl('ui-roll-btn-main', L3('주사위 굴리기', 'Tung Xúc Xắc', '주사위 · Xúc Xắc'));
+      setEl('ui-roll-btn-sub', L3('클릭하여 이동!', 'Bấm để tung!', 'Roll Dice'));
+      setEl('ui-sell-btn-main', L3('항구 매각 (80%)', 'Bán Cảng (80%)', '매각 · Bán 80%'));
+      setEl('ui-sell-btn-sub', L3('보유 항구 현금화', 'Thu hồi 80% vốn', 'Sell Port'));
 
-      setEl('ui-switch-char-hint', L2('캐릭터 변경', 'Đổi nhân vật'));
-      setEl('ui-hud-gold-label', L('보유 현금', 'Tiền mặt (Gold)'));
-      setEl('ui-hud-asset-label', L('총자산', 'Tổng tài sản (Asset)'));
-      setEl('ui-hud-turn-label', L('현재 턴', 'Lượt (Turn)'));
-      setEl('ui-hud-ports-label', L('보유 무역항', 'Cảng sở hữu'));
+      setEl('ui-switch-char-hint', L3('캐릭터 변경', 'Đổi nhân vật', '변경 · Đổi'));
+      setEl('ui-hud-gold-label', L3('보유 현금', 'Tiền mặt', '현금 · Tiền'));
+      setEl('ui-hud-asset-label', L3('총자산', 'Tổng tài sản', '총자산 · Tài sản'));
+      setEl('ui-hud-turn-label', L3('현재 턴', 'Lượt hiện tại', '턴 · Lượt'));
+      setEl('ui-hud-ports-label', L3('보유 무역항', 'Cảng sở hữu', '항구 · Cảng'));
 
-      setEl('ui-final-rank-label', L('최종 달성 해운 등급', 'Danh Hiệu Hàng Hải Đạt Được'));
-      setEl('ui-new-record-text', L('최고 자산 기록 경신!', 'Phá Kỷ Lục Tài Sản Cao Nhất!'));
-      setEl('ui-stat-cash', L('최종 보유 현금', 'Tiền mặt cuối'));
-      setEl('ui-stat-port', L('보유 항구 평가액', 'Giá trị cảng'));
-      setEl('ui-stat-asset', L('최종 총자산', 'Tổng tài sản'));
-      setEl('ui-stat-best', L('역대 최고 기록', 'Kỷ lục cao nhất'));
-      setEl('ui-restart-btn-label', L('다시 출항하기', 'Ra Khơi Lại'));
+      setEl('ui-final-rank-label', L3('최종 달성 해운 등급', 'Danh Hiệu Hàng Hải Đạt Được', '최종 등급 · Danh Hiệu'));
+      setEl('ui-new-record-text', L3('최고 자산 기록 경신!', 'Phá Kỷ Lục Tài Sản Cao Nhất!', '신기록 · Kỷ Lục Mới!'));
+      setEl('ui-stat-cash', L3('최종 보유 현금', 'Tiền mặt cuối', '현금 · Tiền mặt'));
+      setEl('ui-stat-port', L3('보유 항구 평가액', 'Giá trị cảng', '항구 · Giá trị cảng'));
+      setEl('ui-stat-asset', L3('최종 총자산', 'Tổng tài sản', '총자산 · Tổng'));
+      setEl('ui-stat-best', L3('역대 최고 기록', 'Kỷ lục cao nhất', '최고 기록 · Kỷ lục'));
+      setEl('ui-restart-btn-label', L3('다시 출항하기', 'Ra Khơi Lại', '다시 시작 · Chơi Lại'));
 
-      setEl('ui-global-home-text', L2('홈으로', 'Trang Chủ'));
-      setEl('ui-global-resume-text', L2('게임으로 복귀', 'Vào Lại Bàn Cờ'));
-      setEl('ui-global-settings-text', L2('설정', 'Cài Đặt'));
-      setEl('ui-ingame-home-btn', L2('홈으로', 'Trang Chủ'));
-      setEl('ui-ingame-settings-btn', L2('설정', 'Cài Đặt'));
+      setEl('ui-global-home-text', L3('홈으로', 'Trang Chủ', '홈 · Trang Chủ'));
+      setEl('ui-global-resume-text', L3('게임 복귀', 'Vào Lại Bàn Cờ', '복귀 · Vào Lại'));
+      setEl('ui-global-settings-text', L3('설정', 'Cài Đặt', '설정 · Cài Đặt'));
+      setEl('ui-ingame-home-btn', L3('홈으로', 'Trang Chủ', '홈 · Home'));
+      setEl('ui-ingame-settings-btn', L3('설정', 'Cài Đặt', '설정'));
 
-      setEl('ui-settings-modal-title', L('게임 설정 & 메뉴', 'Cài Đặt & Trang Chủ'));
-      setEl('ui-settings-nav-label', L('🧭 화면 이동 & 게임 관리', '🧭 Điều hướng nhanh'));
-      setEl('ui-settings-go-home', L('홈 화면으로 돌아가기 (모드·방 설정)', 'Quay Trở Lại Trang Chủ (Đổi chế độ / phòng)'));
-      setEl('ui-settings-new-room', L('새 방 만들고 홈으로 이동', 'Tạo Phòng Mới & Về Trang Chủ'));
-      setEl('ui-settings-restart', L('현재 방에서 새 게임 다시 시작', 'Chơi Lại Ván Mới Ngay'));
-      setEl('ui-settings-pref-label', L('🎛️ 사운드 · 캐릭터 · 언어 설정', '🎛️ Âm thanh · Nhân vật · Ngôn ngữ'));
-      setEl('ui-settings-close-btn', L('닫기 · 계속하기', 'Đóng & Tiếp Tục'));
+      setEl('ui-settings-modal-title', L3('게임 설정 & 메뉴', 'Cài Đặt & Trang Chủ', '설정 · Cài Đặt'));
+      setEl('ui-settings-nav-label', L3('🧭 화면 이동 & 게임 관리', '🧭 Điều hướng nhanh', '🧭 이동 · Điều hướng'));
+      setEl('ui-settings-go-home', L3('홈 화면으로 돌아가기 (모드·방 선택)', 'Quay Trở Lại Trang Chủ (Đổi chế độ / phòng)', '홈 화면 이동 · Về Trang Chủ'));
+      setEl('ui-settings-new-room', L3('새 방 만들고 홈으로 이동', 'Tạo Phòng Mới & Về Trang Chủ', '새 방 만들기 · Tạo Phòng Mới'));
+      setEl('ui-settings-restart', L3('현재 방에서 새 게임 다시 시작', 'Chơi Lại Ván Mới Ngay', '새 게임 시작 · Chơi Lại'));
+      setEl('ui-settings-pref-label', L3('🎛️ 사운드 · 캐릭터 · 언어 설정', '🎛️ Âm thanh · Nhân vật · Ngôn ngữ', '🎛️ 환경 설정 · Tùy chỉnh'));
+      setEl('ui-settings-close-btn', L3('닫기 · 계속하기', 'Đóng & Tiếp Tục', '닫기 · Đóng'));
       if (typeof renderSettingsModalState === 'function') renderSettingsModalState();
     }
 
@@ -4077,6 +4728,13 @@
     function initApp() {
       const params = new URLSearchParams(window.location.search);
       const urlRoom = params.get('room');
+      const urlLang = params.get('lang');
+      let initialLang = state.lang;
+      try {
+        const savedLang = localStorage.getItem('portMarbleLang');
+        if (['ko', 'vi', 'bi'].includes(urlLang)) initialLang = urlLang;
+        else if (['ko', 'vi', 'bi'].includes(savedLang)) initialLang = savedLang;
+      } catch (e) {}
       if (urlRoom) {
         state.roomCode = urlRoom.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6) || '7788';
         const rInput = document.getElementById('room-code-input');
@@ -4084,9 +4742,7 @@
         state.gameMode = 'online4p';
       }
       initPlayersArray();
-      applyLanguageUI();
-      updateBestRecordUI();
-      buildBoardDOM();
+      setLanguage(initialLang, true);
       renderDiceFace(1);
       syncCharacterSprites();
       joinOrSyncOnlineRoom();
@@ -4266,14 +4922,7 @@
 
       refreshInviteShareBox();
       setupPeerJSRoom(state.roomCode, 0);
-
-      const pill = document.getElementById('online-status-pill');
-      if (pill) {
-        pill.innerHTML = L2(
-          `🟡 온라인 방 <strong>#${state.roomCode}</strong> 연결 중...`,
-          `🟡 Đang kết nối Phòng Online <strong>#${state.roomCode}</strong>...`
-        );
-      }
+      setRoomStatus('connecting');
 
       renderOnlineLobbySlots();
       broadcastNetMessage({ type: 'HELLO', clientId: myClientId, seatIdx: state.myPlayerIdx, nick: myNickname });
@@ -4338,11 +4987,7 @@
         peer.on('open', () => {
           isRoomHost = true;
           renderOnlineLobbySlots();
-          const pill = document.getElementById('online-status-pill');
-          if (pill) pill.innerHTML = L2(
-            `🟢 온라인 방장 <strong>#${code}</strong> 개설됨! 친구에게 링크/QR을 보내세요`,
-            `🟢 Đã mở Phòng <strong>#${code}</strong> (Chủ phòng P1)! Gửi Link/QR cho bạn bè vào P2`
-          );
+          setRoomStatus('host_open');
         });
 
         peer.on('connection', (conn) => {
@@ -4407,11 +5052,7 @@
             if (state.myPlayerIdx === 0) state.myPlayerIdx = 1;
             renderOnlineLobbySlots();
             conn.send({ type: 'HELLO', clientId: myClientId, seatIdx: state.myPlayerIdx, nick: myNickname });
-            const pill = document.getElementById('online-status-pill');
-            if (pill) pill.innerHTML = L2(
-              `🟢 온라인 방 <strong>#${code}</strong> 참가 완료! (P${state.myPlayerIdx + 1})`,
-              `🟢 Đã vào Phòng <strong>#${code}</strong> cùng bạn bè! (Ghế P${state.myPlayerIdx + 1})`
-            );
+            setRoomStatus('guest_joined');
           });
           conn.on('data', (data) => handleNetMessage(data, conn));
         });
@@ -4511,11 +5152,7 @@
         roomPeersMap[data.hostClientId] = { seatIdx: data.hostSeatIdx, nick: data.hostNick || '' };
         renderOnlineLobbySlots();
         broadcastNetMessage({ type: 'HELLO', clientId: myClientId, seatIdx: state.myPlayerIdx, nick: myNickname });
-        const pill = document.getElementById('online-status-pill');
-        if (pill) pill.innerHTML = L2(
-          `🟢 방 <strong>#${state.roomCode}</strong> 접속 완료! 내 좌석: <strong>P${state.myPlayerIdx + 1}</strong>`,
-          `🟢 Đã kết nối Phòng <strong>#${state.roomCode}</strong>! Ghế của bạn: <strong>P${state.myPlayerIdx + 1}</strong>`
-        );
+        setRoomStatus('assigned');
       } else if (data.type === 'HELLO') {
         let guestSeat = data.seatIdx;
         if (isRoomHost) {
@@ -4550,11 +5187,7 @@
           } else if (state.gameMode === 'online4p' && !state.local2PMode) {
             // 로비 대기 중에 친구가 접속하면 1.2초 후 양쪽 기기 모두 자동으로 보드판 시작!
             playTone('buy');
-            const pill = document.getElementById('online-status-pill');
-            if (pill) pill.innerHTML = L2(
-              `🎉 친구 접속 완료! (${Object.keys(roomPeersMap).length + 1}명) · 1초 후 자동으로 출항합니다!`,
-              `🎉 Bạn bè đã vào phòng! (${Object.keys(roomPeersMap).length + 1} máy) · Tự động vào bàn cờ ngay!`
-            );
+            setRoomStatus('friend_joined');
             setTimeout(() => {
               if (!document.getElementById('game-screen').classList.contains('active') && isRoomHost && !manualHomeStay) {
                 startGame(false);
@@ -4566,9 +5199,19 @@
           renderOnlineLobbySlots();
         }
       } else if (data.type === 'REQUEST_HOST_START') {
-        if (isRoomHost && !document.getElementById('game-screen').classList.contains('active')) {
+        if (isRoomHost) {
           manualHomeStay = false;
-          startGame(false);
+          if (!document.getElementById('game-screen').classList.contains('active')) {
+            startGame(false);
+          } else {
+            const reqSeat = roomPeersMap[data.senderId]?.seatIdx ?? 1;
+            broadcastNetMessage({
+              type: 'LATE_JOIN_SYNC',
+              assignedSeat: reqSeat,
+              maxPlayers: state.maxPlayers,
+              snapshot: buildStateSnapshot()
+            });
+          }
         }
       } else if (data.type === 'ROOM_ROSTER' && data.roster) {
         if (data.maxPlayers) state.maxPlayers = data.maxPlayers;
@@ -4696,13 +5339,7 @@
       if (panel && togglePanel) {
         panel.style.display = panel.style.display === 'none' ? 'block' : 'block';
       }
-      const pill = document.getElementById('online-status-pill');
-      if (pill) {
-        pill.innerHTML = L2(
-          `✨ 초대 링크 복사 완료! 친구에게 붙여넣거나 QR을 스캔하세요 (#${state.roomCode})`,
-          `✨ Đã copy link mời! Gửi cho bạn bè hoặc quét mã QR (#${state.roomCode})`
-        );
-      }
+      setRoomStatus('copied');
       setTopBanner(L2(
         `🔗 방 #${state.roomCode} 초대 링크 복사 완료! 친구에게 보내면 바로 함께 플레이합니다!`,
         `🔗 Đã copy Link Mời Phòng #${state.roomCode}! Gửi cho bạn bè để vào chơi cùng ngay!`
@@ -4738,7 +5375,7 @@
       const hudPortrait = document.getElementById('captain-mascot-img');
       if (hudPortrait) hudPortrait.src = charInfo.sprite;
       const hudName = document.getElementById('hud-player-name');
-      if (hudName) hudName.textContent = `PLAYER · ${pName(charInfo)}`;
+      if (hudName) hudName.textContent = `${L3('내 캐릭터', 'Nhân vật', 'PLAYER')} · ${pName(charInfo)}`;
       const pawnImg = document.getElementById('board-pawn-img');
       if (pawnImg) pawnImg.src = charInfo.sprite;
       const topBarIco = document.getElementById('top-bar-chibi-ico');
@@ -4783,7 +5420,7 @@
 
     function formatMoney(manWon) {
       if (state.lang === 'ko') return manWon.toLocaleString('ko-KR') + '만 원';
-      if (state.lang === 'vi') return manWon.toLocaleString('ko-KR') + ' Tr (' + manWon + '만)';
+      if (state.lang === 'vi') return manWon.toLocaleString('ko-KR') + ' Tr';
       return manWon.toLocaleString('ko-KR') + '만 (' + manWon + 'Tr)';
     }
 
@@ -5146,14 +5783,14 @@
             <div class="hud-4p-rank">${rankMap[idx]} · ${state.turn}/${MAX_TURNS}${L2('턴', 'L')}</div>
             <div class="hud-4p-body">
               <div class="hud-4p-title" style="background:${p.badgeBg};">
-                ${p.tag} ${pName(p)} ${isMe ? L2('(내 턴/나)', '(Bạn)') : '[ONL]'}
+                ${p.tag} ${pName(p)} ${isMe ? L3('(나)', '(Bạn)', '(Bạn)') : L3('(온라인)', '(ONL)', '[ONL]')}
               </div>
               <div class="hud-4p-line">
-                <span>${L2('현금(Gold)', 'Tiền mặt')}</span>
+                <span>${L3('현금', 'Tiền mặt', '현금')}</span>
                 <span class="hud-4p-gold">${formatMoney(p.cash)}</span>
               </div>
               <div class="hud-4p-line">
-                <span>${L2(`총자산 · 항구 ${ownedCnt}곳`, `Tài sản · ${ownedCnt} cảng`)}</span>
+                <span>${L3(`총자산 · 항구 ${ownedCnt}곳`, `Tài sản · ${ownedCnt} cảng`, `자산 · ${ownedCnt} cảng`)}</span>
                 <span class="hud-4p-asset">${formatMoney(totalAsset)}</span>
               </div>
             </div>
@@ -5309,9 +5946,12 @@
       manualHomeStay = false;
       hasActiveMatch = true;
       closeSettingsModal();
-      // 게스트(P2)가 방장(P1)에 연결된 상태에서 시작 버튼을 누르면 방장에게 동기화 시작 요청!
+      // 게스트(P2)가 방장(P1)에 연결된 상태에서 시작 버튼을 누르면 방장에게 동기화 시작 요청 (이미 진행 중이면 즉시 입장!)
       if (!fromRemote && state.gameMode === 'online4p' && !state.local2PMode && !isRoomHost && Object.keys(roomPeersMap).length > 0) {
         broadcastNetMessage({ type: 'REQUEST_HOST_START' });
+        if (document.getElementById('global-resume-btn')?.style.display !== 'none') {
+          resumeCurrentMatch();
+        }
         return;
       }
       if (aiTurnTimer) clearTimeout(aiTurnTimer);
@@ -5378,8 +6018,8 @@
         prepareActivePlayerTurn();
       } else {
         document.getElementById('roll-btn').disabled = false;
-        document.getElementById('my-turn-ribbon').textContent = 'My Turn!';
-        setTopBanner(L2(`My Turn! · 1턴 주사위를 굴려 출항하세요!`, `My Turn! · Lượt 1: Hãy bấm Tung Xúc Xắc để ra khơi!`));
+        document.getElementById('my-turn-ribbon').textContent = L3('내 차례!', 'Lượt của bạn!', 'My Turn!');
+        setTopBanner(L3(`내 차례! · 1턴 주사위를 굴려 출항하세요!`, `Lượt 1 · Hãy bấm Tung Xúc Xắc để ra khơi!`, `1턴 · Hãy bấm Tung Xúc Xắc!`));
         const charInfo = CHARACTERS[state.character] || CHARACTERS.boy;
         addLog(
           L2(
@@ -5581,13 +6221,16 @@
 
       function stepFrame(now) {
         const p = Math.min(1, (now - startTime) / duration);
+        const isMobile = window.innerWidth <= 740;
+        const baseScale = isMobile ? 0.62 : 1;
+        const hMult = isMobile ? 0.55 : 1;
 
-        const x = -115 * Math.pow(1 - p, 1.45);
+        const x = (isMobile ? -42 : -115) * Math.pow(1 - p, 1.45);
 
         let h = 0;
         if (p < 0.36) {
           const u = p / 0.36;
-          h = 185 * (1 - u * u);
+          h = 185 * hMult * (1 - u * u);
         } else if (p < 0.68) {
           if (!bounce1Played) {
             bounce1Played = true;
@@ -5596,7 +6239,7 @@
             renderDiceFace(Math.floor(Math.random() * 6) + 1);
           }
           const u = (p - 0.36) / 0.32;
-          h = 74 * 4 * u * (1 - u);
+          h = 74 * hMult * 4 * u * (1 - u);
         } else if (p < 0.88) {
           if (!bounce2Played) {
             bounce2Played = true;
@@ -5605,7 +6248,7 @@
             renderDiceFace(Math.floor(Math.random() * 6) + 1);
           }
           const u = (p - 0.68) / 0.20;
-          h = 26 * 4 * u * (1 - u);
+          h = 26 * hMult * 4 * u * (1 - u);
         } else {
           if (!bounce3Played) {
             bounce3Played = true;
@@ -5614,7 +6257,7 @@
             renderDiceFace(finalValue);
           }
           const u = (p - 0.88) / 0.12;
-          h = 7 * 4 * u * (1 - u);
+          h = 7 * hMult * 4 * u * (1 - u);
         }
 
         const ease = 1 - Math.pow(1 - p, 3);
@@ -5622,11 +6265,11 @@
         const ry = startRy + (targetRot.ry - startRy) * ease;
         const rz = startRz + (targetRot.rz - startRz) * ease;
 
-        const scale = 1 + (h / 420);
+        const scale = baseScale * (1 + (h / 420));
         anchor.style.transform = `translate3d(${x.toFixed(1)}px, ${(-h).toFixed(1)}px, 0px) scale(${scale.toFixed(3)})`;
         cube.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
 
-        const shadowScale = Math.max(0.35, 1.15 - h / 210);
+        const shadowScale = (isMobile ? 0.65 : 1) * Math.max(0.35, 1.15 - h / 210);
         const shadowAlpha = Math.max(0.18, 0.72 - h / 280);
         shadow.style.marginLeft = `${x.toFixed(1)}px`;
         shadow.style.transform = `translate(-50%, -50%) scale(${shadowScale.toFixed(2)})`;
@@ -6389,9 +7032,10 @@
         state.isMoving = false;
         updateBoardUI();
         setTopBanner(
-          L2(
-            `Change Turn · My Turn! [${state.turn} / ${MAX_TURNS}턴] 주사위를 굴려주세요!`,
-            `Change Turn · Lượt ${state.turn}/${MAX_TURNS}: Hãy bấm Tung Xúc Xắc!`
+          L3(
+            `[${state.turn} / ${MAX_TURNS}턴] 내 차례! 주사위를 굴려주세요!`,
+            `[Lượt ${state.turn}/${MAX_TURNS}] Lượt của bạn! Hãy bấm Tung Xúc Xắc!`,
+            `[${state.turn}/${MAX_TURNS}턴] 주사위를 굴리세요 · Hãy tung xúc xắc!`
           )
         );
         document.getElementById('roll-btn').disabled = false;
