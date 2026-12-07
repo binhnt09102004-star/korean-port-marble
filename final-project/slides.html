@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국 항구 퀴즈 마블 — AI 스마트워크 실무 기말 프로젝트 (3 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --header-bg: #16131F;
+      --canvas-bg: #F7F7FA;
+      --card-bg: #FFFFFF;
+      --card-dark: #191524;
+      --border: #E2E4EC;
+      --pink: #FF2E63;
+      --pink-soft: #FFECF1;
+      --violet: #7C3AED;
+      --violet-light: #A78BFA;
+      --violet-soft: #F2ECFF;
+      --ink: #16131F;
+      --body: #3F3D4D;
+      --muted: #716E82;
+      --gold: #FACC15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--canvas-bg);
+      color: var(--ink);
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--violet) 100%);
+      z-index: 200;
+      transition: width 0.3s ease;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.18s ease;
+      background: var(--canvas-bg);
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Professor Song Min-jin Exact Top Header Bar */
+    .prof-header {
+      background: var(--header-bg);
+      color: #FFFFFF;
+      padding: clamp(0.9rem, 1.8vh, 1.4rem) clamp(1.8rem, 4vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .prof-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--pink) 50%, var(--violet) 50%, var(--violet) 100%);
+    }
+    .eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(0.72rem, 0.9vw, 0.88rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    .prof-header h1 {
+      font-size: clamp(1.35rem, 2.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .page-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    /* Main Slide Content Area (Zero Scroll!) */
+    .slide-body {
+      padding: clamp(1rem, 2.2vh, 1.8rem) clamp(1.8rem, 4vw, 4rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Footer Strip */
+    .prof-footer {
+      padding: 0.55rem clamp(1.8rem, 4vw, 4rem) 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .student-edit-trigger {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px dashed var(--violet);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(1rem, 1.8vw, 1.5rem);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      box-shadow: 0 6px 20px rgba(22, 19, 31, 0.04);
+    }
+    .card.top-pink::before,
+    .card.top-violet::before,
+    .card.top-light-violet::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+    }
+    .card.top-pink::before { background: var(--pink); }
+    .card.top-violet::before { background: var(--violet); }
+    .card.top-light-violet::before { background: var(--violet-light); }
+
+    .card.dark-step {
+      background: var(--card-dark);
+      border-color: #2E2842;
+      color: #FFFFFF;
+    }
+
+    /* Slide 01 Grid */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(1rem, 2vw, 1.8rem);
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 0.75rem;
+    }
+    .sec-label {
+      font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--pink);
+      margin-bottom: 0.25rem;
+    }
+    .sec-label.violet { color: var(--violet); }
+    .proj-name {
+      font-size: clamp(1.1rem, 1.45vw, 1.42rem);
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+    .proj-desc {
+      font-size: clamp(0.84rem, 0.98vw, 0.98rem);
+      color: var(--body);
+      margin-bottom: 0.85rem;
+      line-height: 1.45;
+    }
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      margin-bottom: 0.85rem;
+      font-size: clamp(0.8rem, 0.94vw, 0.94rem);
+      line-height: 1.42;
+    }
+    .why-key {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      color: var(--pink);
+      display: inline-block;
+      min-width: 3.6rem;
+    }
+    .why-key.v { color: var(--violet); }
+
+    .author-bar {
+      margin-top: auto;
+      background: var(--header-bg);
+      color: #FFFFFF;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .author-bar span.hl { color: var(--violet-light); }
+
+    .s1-img-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .s1-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 0.55rem 0.5rem;
+      text-align: center;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: clamp(0.86rem, 1.05vw, 1.05rem);
+      font-weight: 800;
+      margin-bottom: 0.15rem;
+    }
+    .kpi-box span {
+      font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+      color: var(--body);
+    }
+
+    /* Slide 02 Grid */
+    .s2-layout {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 0.9rem;
+      height: 100%;
+      min-height: 0;
+    }
+    .s2-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(0.7rem, 1.3vw, 1.2rem);
+      min-height: 0;
+    }
+    .step-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--pink);
+      margin-bottom: 0.2rem;
+    }
+    .step-tag.v { color: var(--violet); }
+    .step-tag.lv { color: var(--violet-light); }
+    .tool-title {
+      font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+    .step-sub-lbl {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--pink);
+      margin-bottom: 0.2rem;
+    }
+    .step-sub-lbl.v { color: var(--violet); }
+    .step-sub-lbl.lv { color: var(--gold); }
+    .step-desc {
+      font-size: clamp(0.84rem, 0.96vw, 0.98rem);
+      line-height: 1.55;
+      color: var(--body);
+      margin-bottom: 0.85rem;
+    }
+    .dark-step .step-desc { color: #D8D4E8; }
+
+    .prompt-box {
+      background: #F3F4F8;
+      border-radius: 10px;
+      padding: 0.8rem 0.85rem;
+      font-size: clamp(0.8rem, 0.9vw, 0.92rem);
+      line-height: 1.48;
+      color: var(--violet);
+      font-weight: 600;
+      margin-top: auto;
+      margin-bottom: 0.75rem;
+    }
+    .dark-step .prompt-box {
+      background: #272238;
+      color: var(--gold);
+    }
+    .review-line {
+      font-size: clamp(0.8rem, 0.88vw, 0.9rem);
+      line-height: 1.45;
+      color: var(--body);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+    .dark-step .review-line { color: #E2DFF0; border-top-color: #322B4A; }
+
+    .bottom-callout {
+      background: var(--header-bg);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      font-size: clamp(0.82rem, 0.98vw, 0.98rem);
+      font-weight: 600;
+    }
+    .bottom-callout strong { color: var(--pink); }
+
+    /* Slide 03 Grid */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.82fr 0.92fr;
+      gap: clamp(0.8rem, 1.4vw, 1.25rem);
+      height: 100%;
+      min-height: 0;
+    }
+    .s3-mock-row {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 2.35fr 1fr;
+      gap: 0.55rem;
+      margin: 0.55rem 0;
+    }
+    .s3-mock-row img,
+    .poster-preview-wrap img,
+    .info-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #F1F5F9;
+    }
+    .poster-preview-wrap {
+      flex: 1;
+      min-height: 0;
+      margin: 0.55rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-preview-wrap {
+      height: 44%;
+      min-height: 0;
+      margin: 0.55rem 0;
+    }
+    .live-cta-box {
+      background: var(--header-bg);
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .live-cta-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .live-cta-links a {
+      color: var(--violet-light);
+      font-weight: 800;
+      font-size: clamp(0.78rem, 0.9vw, 0.9rem);
+      text-decoration: none;
+    }
+    .live-cta-links a.vps { color: var(--pink); }
+    .live-cta-links a:hover { text-decoration: underline; }
+    .live-cta-box img.qr {
+      width: 78px;
+      height: 78px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .reflection-box {
+      flex: 1;
+      background: var(--violet-soft);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: clamp(0.75rem, 0.85vw, 0.86rem);
+      line-height: 1.42;
+    }
+    .reflection-quote {
+      color: var(--pink);
+      font-weight: 800;
+      margin-top: 0.35rem;
+    }
+
+    /* Floating Deck Controls */
+    .controls {
+      position: fixed;
+      bottom: 0.45rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(22, 19, 31, 0.9);
+      color: #FFFFFF;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      z-index: 150;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.15); }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="deck">
+    <!-- ==================== SLIDE 01: PROJECT OVERVIEW ==================== -->
+    <section class="slide active">
+      <header class="prof-header">
+        <div>
+          <span class="eyebrow">SLIDE 01 · PROJECT OVERVIEW</span>
+          <h1>한국 항구 퀴즈 마블 — 3D 에듀테크 웹 보드게임</h1>
+        </div>
+        <div class="page-num">01</div>
+      </header>
+
+      <main class="slide-body">
+        <div class="s1-grid">
+          <div class="card top-pink">
+            <span class="pill-tag">MISSION 03 · 자유 주제 (에듀테크 · 무역항 학습 콘텐츠)</span>
+
+            <div class="sec-label">PROJECT · 프로젝트 정의</div>
+            <div class="proj-name">한국 항구 퀴즈 마블 (KOREA PORT QUIZ MARBLE)</div>
+            <p class="proj-desc">대한민국 8대 무역항 상식을 게임으로 배우는 실시간 멀티플레이(1:1·4인) 3D 웹 보드게임 및 홍보 포스터 제작</p>
+
+            <div class="sec-label violet">PURPOSE · 기획 목적 (WHY → WHO → HOW → WHAT)</div>
+            <ul class="why-list">
+              <li><span class="why-key">WHY</span>외우기 어려운 한국 해운·무역항 상식을 쉽고 재미있게 학습하기 위해</li>
+              <li><span class="why-key">WHO</span>무역·물류 입문 20대 대학생 및 한국 지리를 배우는 외국인 유학생에게</li>
+              <li><span class="why-key v">HOW</span>4가지 AI 도구를 조합해 퀴즈 기획 · 3D 에셋 생성 · 실시간 웹 개발을 수행하여</li>
+              <li><span class="why-key v">WHAT</span><strong>설치 없이 모바일·PC에서 함께 즐기는 3D 보드게임 웹앱과 홍보 포스터를 제작함</strong></li>
+            </ul>
+
+            <div class="sec-label">TARGET · 핵심 타깃</div>
+            <p class="proj-desc" style="margin-bottom:0.5rem;">20대 대학생 · 무역/물류 입문자 · 외국인 유학생 (웹 링크·QR 즉시 접속)</p>
+
+            <div class="author-bar" onclick="editAuthorInfo()" title="클릭하여 학번과 이름을 입력하세요">
+              <span class="hl">제출자 (학번 · 이름)</span>
+              <span class="author-display">[학번 입력] · [이름 입력] ✎</span>
+            </div>
+          </div>
+
+          <div class="card top-violet">
+            <div class="s1-img-wrap">
+              <img src="assets/board_desktop_ko.png" alt="한국 항구 퀴즈 마블 3D 보드게임 화면" />
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-box" style="background:var(--pink-soft);">
+                <strong style="color:var(--pink);">8대 무역항</strong>
+                <span>18문항 퀴즈·오답노트</span>
+              </div>
+              <div class="kpi-box" style="background:var(--violet-soft);">
+                <strong style="color:var(--violet);">4단계 3D 증축</strong>
+                <span>Lv.1~4 입체 랜드마크</span>
+              </div>
+              <div class="kpi-box" style="background:#E0F2FE;">
+                <strong style="color:#0284C7;">실시간 멀티</strong>
+                <span>모바일·PC QR 연동</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="prof-footer">
+        <span class="student-edit-trigger author-display" onclick="editAuthorInfo()">[학번 입력] · [이름 입력]</span>
+        <span>AI 스마트워크 실무 · 담당교수 송민진 · W14 FINAL</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 02: AI WORK PROCESS ==================== -->
+    <section class="slide">
+      <header class="prof-header">
+        <div>
+          <span class="eyebrow">SLIDE 02 · AI WORK PROCESS</span>
+          <h1>How I Used AI — 목적에 맞춘 4단계 AI 스마트워크 조합</h1>
+        </div>
+        <div class="page-num">02</div>
+      </header>
+
+      <main class="slide-body">
+        <div class="s2-layout">
+          <div class="s2-cards">
+            <div class="card top-pink">
+              <div class="step-tag">STEP 01 · 자료 조사</div>
+              <div class="tool-title">Aside · Gemini</div>
+              <div class="step-sub-lbl">활용 목적</div>
+              <p class="step-desc">대한민국 8대 무역항별 주력 수출입 품목(자동차·석유화학·철강·갑문 등) 및 해운 용어 조사</p>
+              <div class="prompt-box">
+                <div style="font-size:0.7rem;opacity:0.8;margin-bottom:2px;">주요 프롬프트</div>
+                “한국 8대 무역항 핵심 산업 특징과 초보자용 해운·통관 필수 용어를 비교 정리해줘”
+              </div>
+              <div class="review-line">
+                <strong style="color:var(--pink);">검토·개선:</strong> 실제 항만별 주력 화물 데이터 팩트체크 수행
+              </div>
+            </div>
+
+            <div class="card top-pink">
+              <div class="step-tag">STEP 02 · 콘텐츠 기획</div>
+              <div class="tool-title">ChatGPT · Claude</div>
+              <div class="step-sub-lbl">활용 목적</div>
+              <p class="step-desc">15턴 마블 게임 밸런스(인수가·통행료·4단계 증축) 설계 및 4지선다 퀴즈 18문항·해설 기획</p>
+              <div class="prompt-box">
+                <div style="font-size:0.7rem;opacity:0.8;margin-bottom:2px;">주요 프롬프트</div>
+                “대학생 타깃 12칸 항구 마블 보드게임 규칙과 4지선다 퀴즈·오답 해설 기획해줘”
+              </div>
+              <div class="review-line">
+                <strong style="color:var(--pink);">검토·개선:</strong> 어려운 한자어를 쉬운 말로 다듬고 오답 노트 추가
+              </div>
+            </div>
+
+            <div class="card top-violet">
+              <div class="step-tag v">STEP 03 · 비주얼 제작</div>
+              <div class="tool-title">생성형 이미지 AI</div>
+              <div class="step-sub-lbl v">활용 목적</div>
+              <p class="step-desc">12개 항구 3D 디오라마, 캐릭터 2종, 단계별 높아지는 3D 건물(Lv.1~4) 및 홍보 포스터 제작</p>
+              <div class="prompt-box">
+                <div style="font-size:0.7rem;opacity:0.8;margin-bottom:2px;">주요 프롬프트</div>
+                “Isometric 3D clay diorama of Korean cargo port & 4-stage escalating landmark”
+              </div>
+              <div class="review-line">
+                <strong style="color:var(--violet);">검토·개선:</strong> 배경 투명화 및 업그레이드별 건물 높이 비율 보정
+              </div>
+            </div>
+
+            <div class="card dark-step top-light-violet">
+              <div class="step-tag lv">STEP 04 · 웹 구현 · 배포</div>
+              <div class="tool-title">Google AI Studio</div>
+              <div class="step-sub-lbl lv">활용 목적</div>
+              <p class="step-desc">3D 주사위 물리 연출, 실시간 1:1·4인 온라인 방 연동, 모바일 반응형 웹게임 구현 및 서버 배포</p>
+              <div class="prompt-box">
+                <div style="font-size:0.7rem;opacity:0.85;margin-bottom:2px;">주요 프롬프트</div>
+                “모바일·PC 호환 실시간 온라인 멀티플레이 3D 항구 퀴즈 마블 웹앱 구현해줘”
+              </div>
+              <div class="review-line">
+                <strong style="color:var(--gold);">검토·개선:</strong> 스마트폰 화면 겹침 해결 및 한국어 전용 UI 검수
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-callout">
+            <strong>핵심 스마트워크 원칙 :</strong> 각 AI 도구가 가장 잘하는 역할을 순서대로 연결하고, AI 생성 결과물의 정확성과 모바일 사용성을 사람이 직접 검수·개선하여 완성했습니다.
+          </div>
+        </div>
+      </main>
+
+      <footer class="prof-footer">
+        <span class="student-edit-trigger author-display" onclick="editAuthorInfo()">[학번 입력] · [이름 입력]</span>
+        <span>AI 스마트워크 실무 · 담당교수 송민진 · W14 FINAL</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 03: FINAL OUTPUT ==================== -->
+    <section class="slide">
+      <header class="prof-header">
+        <div>
+          <span class="eyebrow">SLIDE 03 · FINAL OUTPUT</span>
+          <h1>The Final Results — 실시간 3D 웹게임 · 홍보 포스터 · 3D 에셋</h1>
+        </div>
+        <div class="page-num">03</div>
+      </header>
+
+      <main class="slide-body">
+        <div class="s3-grid">
+          <!-- Output 01 -->
+          <div class="card top-pink">
+            <div class="sec-label">OUTPUT 01 · 홈페이지 / 인터랙티브 웹앱</div>
+            <div class="proj-name" style="font-size:1.15rem;">실시간 멀티플레이 3D 보드게임 웹 서비스</div>
+            <div class="s3-mock-row">
+              <img src="assets/board_desktop_ko.png" alt="PC 보드 화면" />
+              <img src="assets/board_mobile_ko.png" alt="모바일 보드 화면" />
+            </div>
+            <div class="live-cta-box">
+              <div class="live-cta-links">
+                <span style="color:var(--gold);font-weight:800;font-size:0.88rem;">▶ 웹게임 라이브 체험 (클릭 또는 우측 QR 스캔)</span>
+                <a href="https://binhnt09102004-star.github.io/korean-port-marble/?lang=ko&room=2026" target="_blank" rel="noopener">🔗 GitHub Pages 고정 링크 바로 열기 ↗</a>
+                <a class="vps" href="https://follow-gdp-felt-laundry.trycloudflare.com/?lang=ko&room=2026" target="_blank" rel="noopener">🔗 24시간 개인 VPS 서버 링크 열기 ↗</a>
+              </div>
+              <img class="qr" src="assets/qr_live_ko.png" alt="웹게임 QR 코드" />
+            </div>
+          </div>
+
+          <!-- Output 02 -->
+          <div class="card top-violet">
+            <div class="sec-label violet">OUTPUT 02 · 홍보 포스터</div>
+            <div class="proj-name" style="font-size:1.15rem;">런칭 프로모션 포스터</div>
+            <div class="poster-preview-wrap">
+              <img src="assets/promo_poster_ko.png" alt="한국 항구 퀴즈 마블 홍보 포스터" />
+            </div>
+            <p style="font-size:0.78rem;color:var(--body);text-align:center;">캠퍼스 및 SNS 배포용 QR 홍보 포스터</p>
+          </div>
+
+          <!-- Output 03 -->
+          <div class="card top-violet">
+            <div class="sec-label violet">OUTPUT 03 · 3D 에셋 · 인포그래픽</div>
+            <div class="proj-name" style="font-size:1.15rem;">4단계 3D 랜드마크 설계도</div>
+            <div class="info-preview-wrap">
+              <img src="assets/bldg_infographic_ko.png" alt="4단계 3D 건물 인포그래픽" />
+            </div>
+            <div class="reflection-box">
+              <div>
+                <div style="font-weight:800;color:var(--violet);margin-bottom:0.3rem;">핵심 완성 포인트 & 느낀 점</div>
+                <div>• 8대 무역항 퀴즈 + 오답 노트 학습</div>
+                <div>• Lv.1~Lv.4 높이별 3D 입체 건물 구현</div>
+                <div>• 스마트폰 QR 실시간 1:1·4인 대전</div>
+              </div>
+              <div class="reflection-quote">
+                “AI 결과를 그대로 쓰지 않고 목적에 맞게 조합·개선할 때 진짜 실무 결과물이 완성됨을 배웠습니다.”
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="prof-footer">
+        <span class="student-edit-trigger author-display" onclick="editAuthorInfo()">[학번 입력] · [이름 입력]</span>
+        <span>AI 스마트워크 실무 · 담당교수 송민진 · W14 FINAL</span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="nav-btn" onclick="prevSlide()" title="이전 슬라이드 (←)">❮</button>
+    <span id="counter">1 / 3</span>
+    <button class="nav-btn" onclick="nextSlide()" title="다음 슬라이드 (→)">❯</button>
+    <button class="nav-btn" onclick="toggleFull()" title="전체 화면 (F)">⛶</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progress-bar');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() { if (current < slides.length - 1) { current++; update(); } }
+    function prevSlide() { if (current > 0) { current--; update(); } }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    function renderSavedAuthor() {
+      try {
+        const saved = localStorage.getItem('kp_exam_author');
+        if (saved) {
+          document.querySelectorAll('.author-display').forEach(el => { el.textContent = saved; });
+        }
+      } catch (e) {}
+    }
+
+    function editAuthorInfo() {
+      const cur = localStorage.getItem('kp_exam_author') || '';
+      const next = window.prompt('슬라이드에 표시할 [학번 · 이름]을 입력하세요 (예: 20241234 · 응우옌 빈):', cur);
+      if (next && next.trim()) {
+        localStorage.setItem('kp_exam_author', next.trim());
+        renderSavedAuthor();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); prevSlide();
+      } else if (e.key === 'Home') {
+        current = 0; update();
+      } else if (e.key === 'End') {
+        current = slides.length - 1; update();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFull();
+      }
+    });
+
+    let touchStartX = 0;
+    window.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    window.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -45) nextSlide();
+      else if (dx > 45) prevSlide();
+    }, { passive: true });
+
+    renderSavedAuthor();
+    update();
+  </script>
+</body>
+</html>
