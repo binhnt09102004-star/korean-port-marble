@@ -215,17 +215,17 @@ def build():
 
     # Bottom Presenter Identification Card (Required by Rubric: 학번 + 이름)
     add_box(s1, 0.78, 6.64, 5.95, 0.46, fill_color=WHITE, rounded=True, radius=0.18, line_color=BORDER_WARM, line_pt=0.9)
-    _, tf1_id = add_tb(s1, 0.98, 6.64, 5.55, 0.46, anchor=MSO_ANCHOR.MIDDLE)
+    _, tf1_id = add_tb(s1, 0.96, 6.64, 5.58, 0.46, anchor=MSO_ANCHOR.MIDDLE)
     add_runs_para(
         tf1_id,
-        [("제출자  ", FONT_KR, 10.2, True, False, TERRACOTTA),
-         ("[학번 입력] · [이름 입력]", FONT_KR, 10.8, True, False, INK),
-         ("    |    AI 스마트워크 실무 기말 프로젝트 (송민진 교수님)", FONT_KR, 9.8, False, False, MUTED)],
+        [("제출자  ", FONT_KR, 10.0, True, False, TERRACOTTA),
+         ("2530034 · Nguyen Khac Dang Trieu", FONT_EN, 10.2, True, False, INK),
+         ("   |   AI 스마트워크 실무 기말 과제 (송민진 교수님)", FONT_KR, 9.4, False, False, MUTED)],
         space_after=0, first=True,
     )
 
     add_notes(s1, """[1페이지 — 프로젝트 개요 (약 50초)]
-안녕하세요. AI 스마트워크 실무 기말 발표를 맡은 [이름]입니다.
+안녕하세요. AI 스마트워크 실무 기말 발표를 맡은 2530034 Nguyen Khac Dang Trieu입니다.
 제가 기획하고 직접 구현한 프로젝트는 '한국 항구 퀴즈 마블'입니다.
 기존에 글자로만 외우던 한국 지리와 8대 무역항 상식은 금방 지루해지기 쉽습니다.
 그래서 20대 대학생과 외국인 유학생을 타겟으로, 부루마블식 3D 주사위 보드게임에 18문항 항구 퀴즈와 4단계 건물 증축 시스템을 결합했습니다.
@@ -357,7 +357,7 @@ def build():
         line_spacing=1.28, space_after=0,
     )
 
-    add_footnote(s2, 0.68, 6.96, 7.56, "AI 스마트워크 실무 기말 프로젝트  ·  [학번 입력] · [이름 입력]   |   우측 패널: AI 초안 대비 사람의 핵심 검증·개선 내역")
+    add_footnote(s2, 0.68, 6.96, 7.56, "AI 스마트워크 실무 기말 프로젝트  ·  2530034 · Nguyen Khac Dang Trieu   |   우측 패널: AI 초안 대비 사람의 핵심 검증·개선 내역")
 
     add_notes(s2, """[2페이지 — AI 활용 과정 (약 1분 10초)]
 두 번째는 AI 스마트워크 파이프라인입니다. 저는 하나의 AI에만 의존하지 않고 4가지 도구를 역할별로 분업해 연결했습니다.
@@ -472,7 +472,7 @@ def build():
 
     add_footnote(
         s3, 0.68, 6.98, 11.97,
-        "감사합니다 · Q&A   |   QR 코드를 스캔하거나 상단 링크를 클릭하면 스마트폰·PC에서 지금 바로 게임을 플레이하실 수 있습니다.   ·   [학번 입력] · [이름 입력]",
+        "감사합니다 · Q&A   |   QR 코드를 스캔하거나 상단 링크를 클릭하면 스마트폰·PC에서 지금 바로 게임을 플레이하실 수 있습니다.   ·   2530034 · Nguyen Khac Dang Trieu",
         align=PP_ALIGN.CENTER,
     )
 

@@ -11,13 +11,13 @@
 ### 📄 [Slide 01 · PROJECT OVERVIEW] 01. 어떤 미션을 선택했고, 무엇을 기획했는가 (약 40초)
 
 **🇰🇷 한국어 대본 (짧고 쉽게 읽기):**
-> 안녕하세요, **[학번 · 이름]**입니다.  
+> 안녕하세요, **2530034 Nguyen Khac Dang Trieu (응우옌 칵 당 찌에우)**입니다.  
 > 저는 자유 주제로 **‘한국 항구 퀴즈 마블’**이라는 3D 웹 보드게임을 기획했습니다.  
 > 부산항, 인천항, 울산항 같은 **한국 8대 무역항 상식**은 글로만 외우면 딱딱하고 어렵습니다.  
 > 그래서 대학생과 외국인 유학생이 **친구와 주사위 게임을 하면서 자연스럽게 배울 수 있도록**, 실시간 멀티플레이 웹게임과 홍보 포스터를 만들었습니다.
 
 *🇻🇳 Nghĩa Tiếng Việt (để bạn nắm ý):*
-> *Xin chào thầy cô và các bạn, em là [Mã SV · Tên]. Em chọn Chủ đề tự do và lên kế hoạch trò chơi cờ bàn 3D trên web tên là "Cờ Tỷ Phú Cảng Biển Hàn Quốc". Kiến thức về 8 thương cảng lớn của Hàn Quốc như Busan, Incheon, Ulsan nếu chỉ học thuộc lòng chữ viết thì rất khô khan và khó nhớ. Vì vậy, để sinh viên đại học và du học sinh có thể vừa chơi xúc xắc cùng bạn bè vừa học tự nhiên, em đã tạo ra web game nhiều người chơi thời gian thực kèm poster quảng bá.*
+> *Xin chào thầy cô và các bạn, em là 2530034 Nguyen Khac Dang Trieu.* Em chọn Chủ đề tự do và lên kế hoạch trò chơi cờ bàn 3D trên web tên là "Cờ Tỷ Phú Cảng Biển Hàn Quốc". Kiến thức về 8 thương cảng lớn của Hàn Quốc như Busan, Incheon, Ulsan nếu chỉ học thuộc lòng chữ viết thì rất khô khan và khó nhớ. Vì vậy, để sinh viên đại học và du học sinh có thể vừa chơi xúc xắc cùng bạn bè vừa học tự nhiên, em đã tạo ra web game nhiều người chơi thời gian thực kèm poster quảng bá.*
 
 ---
 

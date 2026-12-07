@@ -815,7 +815,7 @@
           <div class="s1-id-bar">
             <div class="id-left">
               <strong class="lbl">제출자</strong>
-              <strong class="val editable-id" contenteditable="true" spellcheck="false" data-sync="student">[학번 입력] · [이름 입력]</strong>
+              <strong class="val editable-id" contenteditable="true" spellcheck="false" data-sync="student">2530034 · Nguyen Khac Dang Trieu</strong>
             </div>
             <div class="id-right">AI 스마트워크 실무 기말 프로젝트 (송민진 교수님)</div>
           </div>
@@ -878,7 +878,7 @@
           </div>
 
           <div class="slide-foot">
-            AI 스마트워크 실무 기말 프로젝트 &nbsp;·&nbsp; 제출자: <span class="editable-id" contenteditable="true" spellcheck="false" data-sync="student">[학번 입력] · [이름 입력]</span> &nbsp;|&nbsp; 우측 패널: AI 초안 대비 사람의 핵심 검증·개선 내역
+            AI 스마트워크 실무 기말 프로젝트 &nbsp;·&nbsp; 제출자: <span class="editable-id" contenteditable="true" spellcheck="false" data-sync="student">2530034 · Nguyen Khac Dang Trieu</span> &nbsp;|&nbsp; 우측 패널: AI 초안 대비 사람의 핵심 검증·개선 내역
           </div>
         </div>
 
@@ -947,7 +947,7 @@
 
         <div class="slide-foot s3-foot">
           감사합니다 · Q&amp;A &nbsp;&nbsp;|&nbsp;&nbsp; QR 코드를 스캔하거나 링크를 클릭하면 지금 바로 게임을 플레이하실 수 있습니다. &nbsp;&nbsp;·&nbsp;&nbsp;
-          <span class="editable-id" contenteditable="true" spellcheck="false" data-sync="student">[학번 입력] · [이름 입력]</span>
+          <span class="editable-id" contenteditable="true" spellcheck="false" data-sync="student">2530034 · Nguyen Khac Dang Trieu</span>
         </div>
       </section>
     </main>
@@ -1012,13 +1012,13 @@
 
       // Sync Student ID + Name across all 3 slides automatically
       const syncEls = Array.from(document.querySelectorAll('[data-sync="student"]'));
-      const savedId = localStorage.getItem('kp_student_id_v2');
+      const savedId = localStorage.getItem('kp_student_id_v3');
       if (savedId) syncEls.forEach((el) => { el.textContent = savedId; });
 
       syncEls.forEach((el) => {
         el.addEventListener('input', () => {
           const val = el.textContent;
-          localStorage.setItem('kp_student_id_v2', val);
+          localStorage.setItem('kp_student_id_v3', val);
           syncEls.forEach((other) => {
             if (other !== el) other.textContent = val;
           });
