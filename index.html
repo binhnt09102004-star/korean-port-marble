@@ -3269,7 +3269,7 @@
                 <input type="text" id="player-nick-input" class="room-code-input" style="width:105px;" placeholder="닉네임 / Tên" maxlength="12" oninput="updateMyNickname(this.value)" />
                 <span id="ui-room-code-label" style="font-family:var(--font-chibi-title);font-size:0.84rem;color:#1e3a8a;margin-left:2px;">방 코드:</span>
                 <input type="text" id="room-code-input" class="room-code-input" value="7788" maxlength="6" style="width:76px;" />
-                <button type="button" class="mini-lobby-btn" id="ui-room-join-btn" onclick="joinOrSyncOnlineRoom()">방 접속·동기화</button>
+                <button type="button" class="mini-lobby-btn" id="ui-room-join-btn" onclick="manualHomeStay=false; joinOrSyncOnlineRoom()">방 접속·동기화</button>
                 <button type="button" class="mini-lobby-btn" id="ui-room-new-btn" style="background:#38bdf8;color:#0f172a;" onclick="createNewRandomRoom()">🎲 새 방</button>
                 <button type="button" class="mini-lobby-btn gold" id="ui-room-copy-btn" onclick="copyInviteLink(true)" style="flex:1;min-width:140px;font-size:0.84rem;padding:6px 12px;">🔗 초대 링크 & QR</button>
               </div>
@@ -4794,7 +4794,10 @@
       const rInput = document.getElementById('room-code-input');
       if (rInput) rInput.value = newCode;
       state.myPlayerIdx = 0;
+      hasActiveMatch = false;
+      manualHomeStay = false;
       hostSubChannel = 0;
+      syncGlobalNavButtons();
       joinOrSyncOnlineRoom();
       copyInviteLink(true);
     }
@@ -4907,6 +4910,11 @@
       const rInput = document.getElementById('room-code-input');
       const code = (rInput && rInput.value.trim()) ? rInput.value.trim().replace(/[^a-zA-Z0-9]/g, '') : '7788';
       state.roomCode = code || '7788';
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('room', state.roomCode);
+        window.history.replaceState(null, '', nextUrl.toString());
+      } catch (e) {}
       roomPeersMap = {};
       peerConns = [];
       isRoomHost = true;
