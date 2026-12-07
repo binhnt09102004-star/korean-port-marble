@@ -42,6 +42,11 @@ def set_bg(slide, color=CREAM):
 def add_box(slide, left, top, width, height, fill_color=None, rounded=True, radius=0.08, line_color=None, line_pt=0.8):
     st = MSO_SHAPE.ROUNDED_RECTANGLE if rounded else MSO_SHAPE.RECTANGLE
     sh = slide.shapes.add_shape(st, Inches(left), Inches(top), Inches(width), Inches(height))
+    sh.shadow.inherit = False
+    spPr = sh._element.spPr
+    for ef in spPr.findall(f"{{{spPr.nsmap['a']}}}effectLst"):
+        spPr.remove(ef)
+    spPr.append(OxmlElement("a:effectLst"))
     if rounded:
         sh.adjustments[0] = radius
     if fill_color is not None:
@@ -176,51 +181,51 @@ def build():
     )
 
     # Thin Warm Hairline + PROJECT & TARGET Open Editorial Rows
-    add_box(s1, 0.78, 3.36, 5.95, 0.015, fill_color=BORDER_WARM, rounded=False)
-    _, tf1_meta = add_tb(s1, 0.78, 3.46, 5.95, 0.92)
+    add_box(s1, 0.78, 3.38, 6.18, 0.015, fill_color=BORDER_WARM, rounded=False)
+    _, tf1_meta = add_tb(s1, 0.78, 3.48, 6.18, 0.86)
     add_runs_para(
         tf1_meta,
-        [("PROJECT   ", FONT_EN, 10.2, True, False, TERRACOTTA),
-         ("대한민국 8대 항구를 여행하며 퀴즈로 랜드마크를 짓는 실시간 멀티플레이 3D 웹게임", FONT_KR, 11.2, True, False, INK)],
-        space_after=6, line_spacing=1.25, first=True,
+        [("PROJECT   ", FONT_EN, 9.8, True, False, TERRACOTTA),
+         ("대한민국 8대 항구를 여행하며 퀴즈로 랜드마크를 짓는 실시간 3D 웹게임", FONT_KR, 10.3, True, False, INK)],
+        space_after=6, line_spacing=1.22, first=True,
     )
     add_runs_para(
         tf1_meta,
-        [("TARGET    ", FONT_EN, 10.2, True, False, GOLD_DARK),
-         ("20대 대학생 및 외국인 유학생  (앱 설치 없이 스마트폰 QR·링크로 즉시 접속)", FONT_KR, 11.0, False, False, MUTED)],
-        space_after=0, line_spacing=1.25,
+        [("TARGET    ", FONT_EN, 9.8, True, False, GOLD_DARK),
+         ("20대 대학생 및 외국인 유학생  (설치 없이 스마트폰 QR·링크로 즉시 접속)", FONT_KR, 10.2, False, False, MUTED)],
+        space_after=0, line_spacing=1.22,
     )
 
     # Soft Borderless Warm Sand Callout: PURPOSE (WHY -> WHO -> HOW -> WHAT)
-    add_box(s1, 0.78, 4.46, 5.95, 2.02, fill_color=SAND, rounded=True, radius=0.07)
-    _, tf1_purp = add_tb(s1, 1.00, 4.58, 5.55, 1.80, anchor=MSO_ANCHOR.MIDDLE)
+    add_box(s1, 0.78, 4.44, 6.18, 2.02, fill_color=SAND, rounded=True, radius=0.07)
+    _, tf1_purp = add_tb(s1, 1.00, 4.54, 5.82, 1.82, anchor=MSO_ANCHOR.MIDDLE)
     add_runs_para(
         tf1_purp,
-        [("PURPOSE  ·  기획 배경 및 목적 (WHY → WHO → HOW → WHAT)", FONT_KR, 10.5, True, False, GOLD_DARK)],
+        [("PURPOSE  ·  기획 배경 및 목적 (WHY → WHO → HOW → WHAT)", FONT_KR, 10.2, True, False, GOLD_DARK)],
         space_after=6, first=True,
     )
     purpose_rows = [
         ("WHY   ", "텍스트 위주의 한국 지리·무역항 암기 학습은 지루하고 쉽게 잊혀짐"),
-        ("WHO   ", "모바일 게임과 실시간 소통에 익숙한 대학생 및 한국 문화를 배우는 유학생"),
-        ("HOW   ", "주사위 보드게임 경제 시스템에 18문항 항구 퀴즈와 4단계 3D 건설을 결합"),
-        ("WHAT  ", "친구와 경쟁하며 자연스럽게 지식을 습득하는 참여형 에듀테크 웹 서비스 구현"),
+        ("WHO   ", "모바일 게임과 소통에 익숙한 대학생 및 한국 문화를 배우는 유학생"),
+        ("HOW   ", "주사위 보드게임 경제에 18문항 항구 퀴즈와 4단계 3D 건설을 결합"),
+        ("WHAT  ", "친구와 경쟁하며 자연스럽게 지식을 익히는 참여형 에듀테크 웹앱 구현"),
     ]
     for idx, (k, v) in enumerate(purpose_rows):
         add_runs_para(
             tf1_purp,
-            [(k, FONT_EN, 10.2, True, False, TERRACOTTA),
-             (v, FONT_KR, 10.6, False, False, INK)],
-            space_after=(0 if idx == 3 else 3.5), line_spacing=1.22,
+            [(k, FONT_EN, 9.8, True, False, TERRACOTTA),
+             (v, FONT_KR, 10.0, False, False, INK)],
+            space_after=(0 if idx == 3 else 4.0), line_spacing=1.20,
         )
 
     # Bottom Presenter Identification Card (Required by Rubric: 학번 + 이름)
-    add_box(s1, 0.78, 6.64, 5.95, 0.46, fill_color=WHITE, rounded=True, radius=0.18, line_color=BORDER_WARM, line_pt=0.9)
-    _, tf1_id = add_tb(s1, 0.96, 6.64, 5.58, 0.46, anchor=MSO_ANCHOR.MIDDLE)
+    add_box(s1, 0.78, 6.62, 6.18, 0.46, fill_color=WHITE, rounded=True, radius=0.35, line_color=BORDER_WARM, line_pt=0.9)
+    _, tf1_id = add_tb(s1, 0.98, 6.62, 5.82, 0.46, anchor=MSO_ANCHOR.MIDDLE)
     add_runs_para(
         tf1_id,
-        [("제출자  ", FONT_KR, 10.0, True, False, TERRACOTTA),
-         ("2530034 · Nguyen Khac Dang Trieu", FONT_EN, 10.2, True, False, INK),
-         ("   |   AI 스마트워크 실무 기말 과제 (송민진 교수님)", FONT_KR, 9.4, False, False, MUTED)],
+        [("제출자  ", FONT_KR, 9.6, True, False, TERRACOTTA),
+         ("2530034 · Nguyen Khac Dang Trieu", FONT_EN, 9.8, True, False, INK),
+         ("   |   AI 스마트워크 실무 (송민진 교수님)", FONT_KR, 9.2, False, False, MUTED)],
         space_after=0, first=True,
     )
 
@@ -390,8 +395,8 @@ def build():
 
     # --- COLUMN 1 (x=0.68", w=5.04"): Live 3D Web Game Mockup + QR Pass + Live Links ---
     add_pill(
-        s3, 0.68, 1.62, 3.05, 0.34,
-        [("결과물 01  ·  실시간 멀티플레이 3D 웹게임", FONT_KR, 10.2, True, False, WHITE)],
+        s3, 0.68, 1.62, 3.38, 0.34,
+        [("결과물 01  ·  실시간 멀티플레이 3D 웹게임", FONT_KR, 9.8, True, False, WHITE)],
         bg_color=INK,
     )
     # Exact 16:9 studio mockup: 5.04" x 2.835" (y=2.06" -> 4.895")
@@ -407,21 +412,21 @@ def build():
     qr_pic.click_action.hyperlink.address = LIVE_URL_GH
 
     # Clickable Live Demo URL Bar (y=6.45" -> 6.81")
-    add_box(s3, 0.68, 6.45, 5.04, 0.36, fill_color=SAND, rounded=True, radius=0.25)
-    _, tf3_links = add_tb(s3, 0.82, 6.45, 4.76, 0.36, anchor=MSO_ANCHOR.MIDDLE)
+    add_box(s3, 0.68, 6.45, 5.04, 0.36, fill_color=SAND, rounded=True, radius=0.35)
+    _, tf3_links = add_tb(s3, 0.80, 6.45, 4.80, 0.36, anchor=MSO_ANCHOR.MIDDLE)
     add_runs_para(
         tf3_links,
-        [("▶ 실시간 체험 링크 :  ", FONT_KR, 9.5, True, False, INK),
-         ("GitHub 공식 배포 열기", FONT_KR, 9.5, True, False, TERRACOTTA, LIVE_URL_GH),
-         ("   ·   ", FONT_KR, 9.5, False, False, MUTED),
-         ("24시간 개인 VPS 서버 열기", FONT_KR, 9.5, True, False, GOLD_DARK, LIVE_URL_VPS)],
+        [("▶ 실시간 체험 :  ", FONT_KR, 9.2, True, False, INK),
+         ("GitHub 공식 배포", FONT_KR, 9.2, True, False, TERRACOTTA, LIVE_URL_GH),
+         ("   ·   ", FONT_KR, 9.2, False, False, MUTED),
+         ("24시간 개인 VPS 서버", FONT_KR, 9.2, True, False, GOLD_DARK, LIVE_URL_VPS)],
         align=PP_ALIGN.CENTER, space_after=0, first=True,
     )
 
     # --- COLUMN 2 (x=6.00", w=3.225"): Editorial Launch Poster ---
     add_pill(
-        s3, 6.00, 1.62, 2.52, 0.34,
-        [("결과물 02  ·  런칭 홍보 포스터", FONT_KR, 10.2, True, False, WHITE)],
+        s3, 6.00, 1.62, 2.75, 0.34,
+        [("결과물 02  ·  런칭 홍보 포스터", FONT_KR, 9.8, True, False, WHITE)],
         bg_color=TERRACOTTA,
     )
     # Exact 3:4 poster: 3.225" x 4.30" (y=2.06" -> 6.36")
@@ -439,8 +444,8 @@ def build():
 
     # --- COLUMN 3 (x=9.505", w=3.145"): 4-Stage 3D Spec + Reflection Card ---
     add_pill(
-        s3, 9.505, 1.62, 2.75, 0.34,
-        [("결과물 03  ·  3D 에셋 명세 & 성찰", FONT_KR, 10.2, True, False, INK)],
+        s3, 9.505, 1.62, 2.95, 0.34,
+        [("결과물 03  ·  3D 에셋 명세 & 성찰", FONT_KR, 9.8, True, False, INK)],
         bg_color=GOLD_SOFT, border_color=GOLD,
     )
     # Exact 1440x880 (1.63636:1) infographic: 3.145" x 1.922" (y=2.06" -> 3.982")
